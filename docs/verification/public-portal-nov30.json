@@ -1,0 +1,35 @@
+{
+  "base": "http://127.0.0.1:3016",
+  "results": [
+    "Portal and original brand, no overflow: 320",
+    "Portal and original brand, no overflow: 390",
+    "Portal and original brand, no overflow: 768",
+    "Portal and original brand, no overflow: 1024",
+    "Portal and original brand, no overflow: 1440",
+    "Keyboard skip link",
+    "Explicit app route opens existing capture UI",
+    "Legacy app deep links preserved",
+    "Portal preserves browser storage",
+    "Existing history and policy pages return 200"
+  ],
+  "errors": [],
+  "assignment": "CHATGRAB-PUBLIC-PORTAL-20261129-001",
+  "source_base": "6e2b8b3144a55210b51fd6dc2b0fcb52bd6c200f",
+  "unit_tests": {
+    "passed": 74,
+    "failed": 0
+  },
+  "build": "passed",
+  "typecheck": "passed",
+  "branding": {
+    "path": "public/images/chatgrab-companion-wordmark.png",
+    "sha256": "ba0dcf9ac720cfad5fb7f929836a19d3136d63c81a0fd5b34057d8023653a951",
+    "approved_reference": "Exact 925x258 horizontal graphic, visually compared with user attachment"
+  },
+  "gates_remaining": [
+    "Hosted protected preview verification",
+    "Full saved-library backup and clean restore regression on candidate",
+    "Atlas visual review; no production release in this assignment"
+  ],
+  "production_changed": false
+}

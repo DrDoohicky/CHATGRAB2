@@ -1,5 +1,10 @@
+import {lazy, Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import PublicPortal from './PublicPortal';
+import {isPublicPortal} from './portal-route';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+const App = lazy(() => import('./App.tsx'));
+createRoot(document.getElementById('root')!).render(isPublicPortal(window.location)
+  ? <PublicPortal />
+  : <Suspense fallback={<p role="status">Opening ChatGrab…</p>}><App /></Suspense>);
