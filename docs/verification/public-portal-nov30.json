@@ -27,9 +27,31 @@
     "approved_reference": "Exact 925x258 horizontal graphic, visually compared with user attachment"
   },
   "gates_remaining": [
-    "Hosted protected preview verification",
-    "Full saved-library backup and clean restore regression on candidate",
     "Atlas visual review; no production release in this assignment"
   ],
-  "production_changed": false
+  "production_changed": false,
+  "hosted_preview": {
+    "deployment": "dpl_CHCpsdSfdBw5Umk38bXGCzuDFVc8",
+    "status": "passed",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "explicitApp": true,
+    "legacyLinks": true
+  },
+  "backup_regression": {
+    "fixture": "Synthetic source seeded in existing local library",
+    "passed": [
+      "Existing source preserved through portal to app",
+      "Actual complete backup downloaded and exact message checked",
+      "Clean browser restore through reviewed UI",
+      "Restored message persists after reload"
+    ]
+  },
+  "browser_environment": "Hosted Chromium checks used ignoreHTTPSErrors for workspace certificate chain; this does not certify deployment TLS.",
+  "legacy_test_note": "Older launch-e2e script has stale Import copied text selector; replaced by current-UI backup and route checks, not counted as a pass."
 }
