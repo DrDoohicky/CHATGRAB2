@@ -1,0 +1,39 @@
+ChatGrab workflow mini explainers
+
+Three separate captioned videos. Each is 18 seconds. Text below may also be used as narration. These are workflow illustrations, not recordings of completed actions.
+
+
+Import a source
+
+00–06s | Bring your conversation
+Choose a supported file, paste text, or try an accessible shared link.
+
+06–12s | Check before saving
+Read the preview and warnings. Some messages or attachments may be missing.
+
+12–18s | Keep the original meaning
+Save the messages you need, including the goals and reasons behind them.
+
+
+Review & Analyze
+
+00–06s | Choose what matters
+Select the messages and questions you want to explore.
+
+06–12s | Prepare a ChatGPT review
+Review what you will share, then copy the request into your own ChatGPT conversation.
+
+12–18s | Bring the response back
+Check it against the original messages and save your source-linked review.
+
+
+Export & Recover
+
+00–06s | Prepare a complete backup
+Save your browser-local library, reviews and original supporting files together.
+
+06–12s | Download and keep it safe
+Your library does not automatically sync between devices. Store a private backup.
+
+12–18s | Restore when you need it
+Open Export & Recover, choose your backup, review it and confirm the restore.

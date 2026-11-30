@@ -1,0 +1,74 @@
+{
+  "base": "http://127.0.0.1:3016",
+  "results": [
+    "Portal and original brand, no overflow: 320",
+    "Portal and original brand, no overflow: 390",
+    "Portal and original brand, no overflow: 768",
+    "Portal and original brand, no overflow: 1024",
+    "Portal and original brand, no overflow: 1440",
+    "Keyboard skip link",
+    "Explicit app route opens existing capture UI",
+    "Legacy app deep links preserved",
+    "Portal preserves browser storage",
+    "Existing history and policy pages return 200"
+  ],
+  "errors": [],
+  "assignment": "CHATGRAB-PUBLIC-PORTAL-20261129-001",
+  "source_base": "6e2b8b3144a55210b51fd6dc2b0fcb52bd6c200f",
+  "unit_tests": {
+    "passed": 74,
+    "failed": 0
+  },
+  "build": "passed",
+  "typecheck": "passed",
+  "branding": {
+    "path": "public/images/chatgrab-companion-wordmark.png",
+    "sha256": "ba0dcf9ac720cfad5fb7f929836a19d3136d63c81a0fd5b34057d8023653a951",
+    "approved_reference": "Exact 925x258 horizontal graphic, visually compared with user attachment"
+  },
+  "gates_remaining": [
+    "Atlas visual review; no production release in this assignment"
+  ],
+  "production_changed": false,
+  "hosted_preview": {
+    "deployment": "dpl_CHCpsdSfdBw5Umk38bXGCzuDFVc8",
+    "status": "passed",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "explicitApp": true,
+    "legacyLinks": true
+  },
+  "backup_regression": {
+    "fixture": "Synthetic source seeded in existing local library",
+    "passed": [
+      "Existing source preserved through portal to app",
+      "Actual complete backup downloaded and exact message checked",
+      "Clean browser restore through reviewed UI",
+      "Restored message persists after reload"
+    ]
+  },
+  "browser_environment": "Hosted Chromium checks used ignoreHTTPSErrors for workspace certificate chain; this does not certify deployment TLS.",
+  "legacy_test_note": "Older launch-e2e script has stale Import copied text selector; replaced by current-UI backup and route checks, not counted as a pass.",
+  "visual_modes": {
+    "default": "studio",
+    "modes": [
+      "slate",
+      "midnight",
+      "studio"
+    ],
+    "persistence": "reload and app/back verified",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "tracking": "not connected"
+  }
+}
