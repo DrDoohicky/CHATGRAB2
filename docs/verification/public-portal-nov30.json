@@ -53,5 +53,22 @@
     ]
   },
   "browser_environment": "Hosted Chromium checks used ignoreHTTPSErrors for workspace certificate chain; this does not certify deployment TLS.",
-  "legacy_test_note": "Older launch-e2e script has stale Import copied text selector; replaced by current-UI backup and route checks, not counted as a pass."
+  "legacy_test_note": "Older launch-e2e script has stale Import copied text selector; replaced by current-UI backup and route checks, not counted as a pass.",
+  "visual_modes": {
+    "default": "studio",
+    "modes": [
+      "slate",
+      "midnight",
+      "studio"
+    ],
+    "persistence": "reload and app/back verified",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "tracking": "not connected"
+  }
 }
