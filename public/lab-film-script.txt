@@ -1,0 +1,88 @@
+CHATGRAB — THE CONNECTION BETWEEN CONVERSATIONS
+Cinematic product-vision film · approximately 4–5 minutes
+
+PRODUCER INSTRUCTIONS — NOT READ ALOUD
+Create one film in six clearly titled chapters. Use the official ChatGrab branding and blue/cyan/silver visual style. Use fictional conversations only. Distinguish the working Continuity Lab, the manually assisted ChatGPT workflow, and the product vision still being evaluated. Never depict a proposed feature as deployed. Show exact source quotations when illustrating a finding. A visual connection is a hypothesis until its evidence and behavior are checked.
+
+CHAPTER 1 — YOUR WORK DOES NOT HAPPEN IN ONE WINDOW
+Subtitle: The idea is scattered. The value should not be.
+
+NARRATION — READ ALOUD
+An idea rarely arrives fully formed. You ask a question in one conversation. You discover a constraint in another. Three weeks later, a piece of code solves part of the problem—but the reason you needed it is buried somewhere else.
+
+The final answer is only part of the work. The goals, rejected options, corrections and turning points tell you why the answer mattered. When those pieces become separated, you spend time explaining the same project again, and important details can disappear.
+
+ChatGrab is being built around a different goal: governed continuity. Keep the evidence. Reconnect the useful threads. Let a person decide what to carry forward.
+
+VISUAL DIRECTION — NOT READ ALOUD
+Several fictional chat windows drift apart. Highlight a goal, a constraint and a code fragment in separate windows. Keep the original windows visible as their highlights connect. Do not imply automatic private-chat access.
+
+CHAPTER 2 — PRESERVE THE ORIGINAL, INCLUDING THE REASON
+Subtitle: A summary is an interpretation. The source is still important.
+
+NARRATION — READ ALOUD
+Start with conversation material you can legitimately bring into the workspace. Preserve supported original text, then check what was captured. A missing attachment or an incomplete conversation should stay visible as a limitation.
+
+The goal is more than collecting files. It is keeping the messages close to their origins so a later conclusion can be traced back to the words that support it. Keep the reason beside the decision. Keep a correction beside the claim it changed. Keep the original separate from whatever a person or an AI later concludes.
+
+That is the foundation for exploring connections without quietly rewriting the past.
+
+VISUAL DIRECTION — NOT READ ALOUD
+Show the existing import preview and separate source messages. Overlay the words “original,” “interpretation,” and “reviewed.” Label screenshots with the actual build used. Do not label arbitrary window capture as verified.
+
+CHAPTER 3 — FIND THE THREAD BETWEEN WINDOWS
+Subtitle: Different conversations. One connected question.
+
+NARRATION — READ ALOUD
+Imagine the first conversation says that field workers need an offline queue because their connection drops. In another window, someone explains how stable task identifiers prevent repeated work.
+
+Those passages may belong together. Queue the task. Keep its identifier when retrying. Check whether that identifier has already completed before applying the task again.
+
+The combination suggests a retry-safe design. But a promising explanation is not the same as working software. The next step is to test repeated tasks, failures, restarts and concurrent retries. If the proposed combination passes those tests, we have evidence of a useful mechanism—not simply a convincing paragraph.
+
+ChatGrab's source-linked review workflow helps people bring selected passages together. Broader automatic discovery and its usefulness remain under evaluation.
+
+VISUAL DIRECTION — NOT READ ALOUD
+Use the Continuity Lab's fictional queue, retained-ID and ledger passages. Show all three source references. Label the connection “design hypothesis.” For the small executed toy test, show naive repeated application versus deduplication, labeled “controlled fixture—not production queue.”
+
+CHAPTER 4 — CHALLENGE THE STORY
+Subtitle: Contradiction, revision—or missing information?
+
+NARRATION — READ ALOUD
+One chat says Friday. Another says Monday. Is that a contradiction, a changed decision, or a different scope? The date alone cannot answer.
+
+Look for the connecting evidence. Was there an explicit revision? Who approved it? Why did the plan change? If those details are missing, ask for them. Do not fill the gap with confidence.
+
+The same discipline applies when a message claims a release has shipped. A claim is a source to inspect, not a deployment receipt. Preserving uncertainty helps people ask better questions and keeps an attractive story from becoming a false record.
+
+VISUAL DIRECTION — NOT READ ALOUD
+Run the editable Lab. Show Friday and Monday as unresolved. Click “Add explicit revision”; show the result change to a recorded revision while approval remains unverified. Never imply the rule engine understands arbitrary paraphrases.
+
+CHAPTER 5 — BUILD A PROVING GROUND
+Subtitle: Invented information. Real experiments.
+
+NARRATION — READ ALOUD
+We do not need private conversations to test the idea. We can create fictional windows containing known connections, distractions, changed requirements and unsupported claims.
+
+Then we can change the evidence and see whether the result changes appropriately. Remove an essential passage. Add a clear revision. Challenge a quotation. Compare the local experiment with an actual ChatGPT review of the same sources.
+
+The Continuity Lab is a working browser-based test bench. Its local rules are deliberately limited and disclosed. They give us repeatable experiments. They are not a claim of general AI understanding. Real AI reviews and human assessment provide separate evidence about whether a connection is accurate and useful.
+
+VISUAL DIRECTION — NOT READ ALOUD
+Show editable fictional windows, source-linked findings and the prepared reasoning request. Label “local rules” separately from “actual ChatGPT response.” Do not fabricate the latter; use a real recorded response only when available.
+
+CHAPTER 6 — CARRY UNDERSTANDING FORWARD
+Subtitle: Select the threads. Discover new potential.
+
+NARRATION — READ ALOUD
+The larger vision is a workspace where a conversation can contribute to something beyond itself. Preserve the original. Find a connection worth exploring. Test the interpretation. Carry reviewed context into the next conversation, with the sources still attached.
+
+Does that help a new conversation recover the goal, the reason and the history? We should measure it against a conversation without that reviewed packet. Does a proposed combination produce a real benefit? We should execute the relevant tests.
+
+That is the direction: human-governed continuity, supported by evidence rather than promises. Select the threads. Capture the meaning. Find the connections. Discover new potential. Share the why, when and how.
+
+VISUAL DIRECTION — NOT READ ALOUD
+End with source → hypothesis → test → reviewed handoff, with source links retained. Display “Explore the Continuity Lab” and the actual preview or production URL approved at publication time. Use the official logo. No unverified testimonials, autonomous-agent claims or invented launch dates.
+
+NOTEBOOKLM PROMPT — NOT READ ALOUD
+Create a cinematic overview using the narration above and six chapter boundaries. Read only NARRATION. Use producer instructions and visual directions as guidance. Preserve the distinction between demonstrated local functions and product vision. Do not replace “under evaluation” with claims of completion. Do not describe the local rule engine as autonomous AI. Show the purpose and benefits clearly without turning the film into a test log. Include the final tagline exactly.
