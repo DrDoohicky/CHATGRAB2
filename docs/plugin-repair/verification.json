@@ -1,0 +1,33 @@
+{
+  "root_cause": "Installed plugin targets chatgrab.app/api/mcp; live alias points to static two-file holding deployment with catch-all index.html rewrite and no MCP function.",
+  "live_alias": "chatgrab.app",
+  "live_deployment": "dpl_ANgbnr3jv5ctwW7mJzsUJRPARqEK",
+  "holding_page_sha256": "beffb894336f797e17f19a79a057f07472d13a1d153b9e7c23ec10a36e17eb21",
+  "source": "3ae46b9",
+  "local_checks": {
+    "unit_tests": 76,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "official_mcp_client_http": "PASS",
+    "controlled_app_host_review_download_import_reload": "PASS at 1440,390,320",
+    "controlled_share_capture_receipt_download": "PASS"
+  },
+  "real_share_check": {
+    "test": "Previously authorized actual desktop share; URL and transcript omitted",
+    "runtime": "Node configured environment proxy",
+    "success": false,
+    "status": 422,
+    "failureCode": "SHARE_PARSE_UNSUPPORTED",
+    "availableTextMessages": 0,
+    "receiptAvailable": false,
+    "sourceSavedToPublicStore": false
+  },
+  "host_support": "Documented global navigation and per-thread content-tab entries; host-selected inline/fullscreen. No automatic sidebar or private current-thread grant claimed.",
+  "not_verified": [
+    "Genuine installed ChatGPT panel rendering",
+    "Positive full capture from actual authorized cx share; supplied page has no recognized transcript payload",
+    "Automatically saved authenticated workspace record"
+  ],
+  "production_changed": false,
+  "holding_preservation": "Build preserves exact holding HTML at root and retains workspace separately; rewrite-only approach did not preserve root in first hosted preview and was replaced by explicit build output."
+}

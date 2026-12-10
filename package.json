@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "node scripts/build-chatgpt-panel.mjs && vite build && node scripts/build-crew.mjs",
+    "build": "node scripts/build-chatgpt-panel.mjs && vite build && node scripts/build-crew.mjs && node scripts/prepare-plugin-deployment.mjs",
     "start": "NODE_ENV=production tsx server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
