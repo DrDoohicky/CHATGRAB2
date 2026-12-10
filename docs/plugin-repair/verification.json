@@ -3,9 +3,9 @@
   "live_alias": "chatgrab.app",
   "live_deployment": "dpl_ANgbnr3jv5ctwW7mJzsUJRPARqEK",
   "holding_page_sha256": "beffb894336f797e17f19a79a057f07472d13a1d153b9e7c23ec10a36e17eb21",
-  "source": "3ae46b9",
+  "source": "aaffb8009f686da585369be85fdd6c82869fa603",
   "local_checks": {
-    "unit_tests": 76,
+    "unit_tests": 77,
     "typecheck": "PASS",
     "build": "PASS",
     "official_mcp_client_http": "PASS",
@@ -29,5 +29,18 @@
     "Automatically saved authenticated workspace record"
   ],
   "production_changed": false,
-  "holding_preservation": "Build preserves exact holding HTML at root and retains workspace separately; rewrite-only approach did not preserve root in first hosted preview and was replaced by explicit build output."
+  "holding_preservation": "Build preserves exact holding HTML at root and retains workspace separately; rewrite-only approach did not preserve root in first hosted preview and was replaced by explicit build output.",
+  "hosted_preview": {
+    "status": "PASS",
+    "origin": "https://chatgrab-analysis-archiver-8wnxe3ufy-inetatlanta.vercel.app",
+    "officialSdkDiscovery": true,
+    "threadEntrypointRegistered": true,
+    "selfContainedResource": true,
+    "getReturnsJson405NotHtml": true,
+    "holdingPageByteExact": true,
+    "nativeChatGPTPanelRendering": false,
+    "note": "Authenticated browser request context; workspace certificate-chain exception for test only. No production changes.",
+    "deployment": "dpl_7uqyLAdcjKqxNNXQFGDwdamRg4xq"
+  },
+  "temporary_preview_access": "Revoked after testing"
 }
