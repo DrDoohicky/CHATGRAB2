@@ -1,3 +1,4 @@
+import {classifyPublicShareURL} from '../lib/share-url.js';
 class CaptureFailure extends Error {
   constructor(message:string,public code:string,public status=502){super(message);}
 }
@@ -112,7 +113,7 @@ export default async function handler(req: any, res: any) {
   if(req.method!=='POST') return res.status(405).json({success:false,error:'Use POST to capture a conversation.'});
   const {url,rawText}=req.body || {};
   const text=typeof url==='string' ? url : typeof rawText==='string' ? rawText : '';
-  const found=text.match(/https?:\/\/(?:chatgpt\.com|chat\.openai\.com)\/share\/[a-zA-Z0-9_-]+/i);
+  const found=classifyPublicShareURL(text);
   if(!found) {
     if(typeof rawText==='string' && rawText.trim().length>20 && !/^https?:\/\//.test(rawText.trim())) {
       const lines=rawText.trim().split(/\n(?=(?:User|Assistant|ChatGPT|Human|AI):\s*)/i);
@@ -124,9 +125,9 @@ export default async function handler(req: any, res: any) {
       if(messages.length) return res.status(200).json({success:true,data:{title:'Pasted Conversation',model:'Unknown',messages,capturedAt:new Date().toISOString()}});
       return res.status(422).json({success:false,error:'Could not identify speaker turns in pasted text. Start each turn with User: or Assistant:.'});
     }
-    return res.status(400).json({success:false,error:'This is not a public ChatGPT share link. In ChatGPT choose Share → Copy link. The URL must contain /share/ (not /s/t_).'});
+    return res.status(400).json({success:false,error:'Use the full HTTPS link from ChatGPT’s Share → Copy link. Public /share/ and desktop /s/cx_ links are recognized; recognizing a link does not guarantee the server can retrieve it. Private /s/t_ links are not supported.'});
   }
-  const cleanUrl=found[0];
+  const cleanUrl=found.url;
   try {
     // Canonical HTTPS target, no redirects to unrelated hosts or private services.
     // Request a full HTML document: background/cors fetches can receive only an OG preview.
@@ -145,7 +146,7 @@ export default async function handler(req: any, res: any) {
       const location=response.headers.get('location');await response.body?.cancel();
       if(!location||redirects===3)throw new Error('Share link redirected too many times.');
       target=new URL(location,target);
-      if(target.protocol!=='https:'||!['chatgpt.com','chat.openai.com'].includes(target.hostname)||target.port||target.username||target.password||!/^\/share\/[a-zA-Z0-9_-]+\/?$/.test(target.pathname))throw new Error('Share link redirected outside the supported public share path.');
+      if(target.protocol!=='https:'||!['chatgpt.com','chat.openai.com'].includes(target.hostname)||target.port||target.username||target.password||!classifyPublicShareURL(target.href))throw new Error('Share link redirected outside the supported public share path.');
     }
     if(!response)throw new Error('No response from share page.');
     if(!response.ok){const failure=upstreamFailure(response.status);const retry=response.headers.get('retry-after');if(retry&&/^\d+$/.test(retry))res.setHeader('Retry-After',String(Math.min(Number(retry),3600)));return res.status(failure.status).json({success:false,...failure,upstreamStatus:response.status,allowFallbackPaste:true});}
