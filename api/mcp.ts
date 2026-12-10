@@ -21,7 +21,8 @@ export function createReadOnlyServer(){
 export default async function handler(req:any,res:any){
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  const origin=req.headers?.origin;
- if(origin&&!['https://chatgpt.com','https://chat.openai.com','http://127.0.0.1:3020','http://localhost:3020'].includes(origin))return res.status(403).json({error:'Origin not allowed.'});
+ const host=req.headers?.host;const ownOrigin=typeof host==='string'&&/^(?:chatgrab\.app|[a-z0-9.-]+\.vercel\.app)$/.test(host)?'https://'+host:undefined;
+ if(origin&&origin!==ownOrigin&&!['https://chatgpt.com','https://chat.openai.com','http://127.0.0.1:3020','http://localhost:3020'].includes(origin))return res.status(403).json({error:'Origin not allowed.'});
  if(origin)res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');
  if(req.method==='OPTIONS'){res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type, Accept, MCP-Protocol-Version');return res.status(204).end();}
  if(req.method!=='POST'){res.setHeader('Allow','POST, OPTIONS');return res.status(405).json({jsonrpc:'2.0',id:null,error:{code:-32000,message:'Use streamable HTTP POST. This read-only server has no SSE subscription.'}});}
