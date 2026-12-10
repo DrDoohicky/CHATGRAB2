@@ -51,6 +51,7 @@ function parseShare(html: string):{title:string;model:string;messages:any[];orig
           const role = msg?.author?.role;
           if (!['user','assistant'].includes(role)) return [];
           const content = sourceText(msg,warnings);
+          if(content.trim()&&!msg.id)warnings.push('Source message '+i+' had no ID; a local fallback ID was assigned.');
           return content.trim() ? [{id: msg.id || 'msg-'+i, role, content,...(sourceDate(msg.create_time)?{timestamp:sourceDate(msg.create_time)}:{})}] : [];
         });
         if (messages.length) return {title:d.title || 'Captured Conversation',model:d.model?.slug || 'ChatGPT',...(sourceDate(d.create_time)?{originalCreatedAt:sourceDate(d.create_time)}:{}),messages,limitations:warnings};
@@ -95,6 +96,7 @@ function parseShare(html: string):{title:string;model:string;messages:any[];orig
         const role=msg?.author?.role;
         if(!['user','assistant'].includes(role)) return [];
         const content=sourceText(msg,warnings);
+        if(content.trim()&&!msg.id)warnings.push('Source message '+i+' had no ID; a local fallback ID was assigned.');
         return content.trim() ? [{id:msg.id || 'msg-'+i,role,content,...(sourceDate(msg.create_time)?{timestamp:sourceDate(msg.create_time)}:{})}] : [];
       });
       if(messages.length) {
