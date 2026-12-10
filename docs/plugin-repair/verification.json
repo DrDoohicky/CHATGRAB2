@@ -42,5 +42,5 @@
     "note": "Authenticated browser request context; workspace certificate-chain exception for test only. No production changes.",
     "deployment": "dpl_7uqyLAdcjKqxNNXQFGDwdamRg4xq"
   },
-  "temporary_preview_access": "Revoked after testing"
+  "temporary_preview_access": "Latest tested preview link revoked. An earlier preview revocation returned 404; revocation not confirmed; creation tool reports new links expire in 23 hours."
 }
