@@ -1,0 +1,192 @@
+{
+  "assets": [
+    {
+      "asset": "/analytics-bootstrap.js",
+      "status": 206,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "asset": "/assets/index-B-SAxj_A.js",
+      "status": 206,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "asset": "/assets/index-Dqn8TvQP.css",
+      "status": 206,
+      "type": "text/css; charset=UTF-8"
+    },
+    {
+      "asset": "/images/chatgrab-companion-wordmark.png?v=20261114",
+      "status": 206,
+      "type": "image/png"
+    },
+    {
+      "asset": "/images/chatgrab-plugin-icon-256.png",
+      "status": 206,
+      "type": "image/png"
+    },
+    {
+      "asset": "/images/workspace-metal-atlas.png",
+      "status": 206,
+      "type": "image/png"
+    },
+    {
+      "asset": "/video/ChatGrab_Power_Companion.mp4",
+      "status": 206,
+      "type": "video/mp4"
+    },
+    {
+      "asset": "/media/framework-slide-01.jpg",
+      "status": 206,
+      "type": "image/jpeg"
+    },
+    {
+      "asset": "/media/engineering-overview-cover.jpg",
+      "status": 206,
+      "type": "image/jpeg"
+    },
+    {
+      "asset": "/media/framework-slide-02.jpg",
+      "status": 206,
+      "type": "image/jpeg"
+    },
+    {
+      "asset": "/images/tutorial-cards/tutorial--open-chat.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/tutorial--choose-share.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/tutorial--copy-link.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/tutorial--paste-into-chatgrab.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/provenance--source-record.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/provenance--derived-insights.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/provenance--review-decisions.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/analytics--select-sources.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/analytics--choose-analyses.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/analytics--explain-contradictions.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/analytics--discover-connections.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/evolution--earlier-statement.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/evolution--later-statement.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/evolution--knowledge-evolution.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/evidence--representation.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/evidence--artifact.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/evidence--behavior.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/reintegration--source.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/reintegration--destination.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/reintegration--purpose.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/utility--engineering.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/utility--research.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/utility--operations.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/utility--knowledge-management.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/utility--governance.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "asset": "/images/tutorial-cards/utility--documentation.webp",
+      "status": 206,
+      "type": "image/webp"
+    },
+    {
+      "videoMetadata": "PASS",
+      "durationSeconds": 590.437007,
+      "fullPlayback": "NOT EXERCISED"
+    }
+  ],
+  "analysisButtons": "AI review, Portions and Context helper all open working manual review",
+  "automaticAIRequests": [],
+  "errors": []
+}

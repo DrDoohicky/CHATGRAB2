@@ -1,5 +1,5 @@
 import {EnvironmentSwitcher} from './components/EnvironmentSwitcher';
-import {GuidedWorkflow} from './components/GuidedWorkflow';
+import {IntuitiveIntake} from './components/IntuitiveIntake';
 import {SourceDocumentPanel} from './components/SourceDocumentPanel';
 import {PluginPage} from './components/PluginPage';
 import {EdgeLauncher} from './components/EdgeLauncher';
@@ -95,6 +95,7 @@ export default function App() {
   const requestedThreadTab = useRef<'transcript' | 'insights' | 'portions'>('transcript');
   // Modals state (Capture modal opens by default as in SS1.jpeg)
   const [reviewImport,setReviewImport]=useState(false);
+  const [importText,setImportText]=useState('');
   const closeImportReview=React.useCallback(()=>{setReviewImport(false);if(sharedSourceUrl)setQuickUrl(sharedSourceUrl);},[sharedSourceUrl]);
   const [page, setPage] = useState<CGPage>(initialPage);
   const [navigationPage,setNavigationPage]=useState<CGPage>(initialNavigationPage);
@@ -225,32 +226,7 @@ export default function App() {
       prev.map((t) => (t.id === updatedThread.id ? updatedThread : t))
     );
   };
-  const handleReanalyze = async () => {
-    if (!activeThread) return;
-    setIsAnalyzing(true);
-    try {
-      const res = await fetch('/api/analyze-thread', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: activeThread.title,
-          messages: activeThread.messages,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success && data.insights) {
-        handleUpdateInsights(data.insights);
-        showToast('Intelligence updated successfully');
-      } else {
-        throw new Error(data.error || 'Failed to reanalyze thread');
-      }
-    } catch (err: any) {
-      console.error(err);
-      showToast(err.message || 'Analysis failed');
-    } finally {
-      setIsAnalyzing(false);
-    }
-  };
+  const handleReanalyze = async () => { openPage('analyze'); };
   const handleDeleteThread = (threadId: string) => {
     setCorpus((prev) => prev.filter((t) => t.id !== threadId));
     if (activeThread?.id === threadId) {
@@ -355,14 +331,14 @@ export default function App() {
   };
   const importConversationFile = async (file: File) => {
     try {
-      setQuickCaptureError(null);setCaptureNotice(null);
+      setQuickCaptureError(null);setCaptureNotice(null);setSharedSourceUrl('');
       if(file.size>15*1024*1024)throw new Error('Choose a file smaller than 15 MB. Split large exports into individual conversations first.');
       if (file.type.startsWith('image/')) {
         setIsSupportOpen(true);
         setCaptureNotice('Use the artifact library to attach images as evidence.');
         return;
       }
-      setQuickUrl(await file.text());setReviewImport(true);
+      setImportText(await file.text());setReviewImport(true);
     } catch (err: any) { setQuickCaptureError(err.message || 'Import failed.'); }
   };
   const importCopiedText = () => {
@@ -399,7 +375,7 @@ export default function App() {
       }
       const thread = capturedRecord(result.data,shareUrl);
       setSharedSourceUrl(shareUrl);
-      setQuickUrl(JSON.stringify(thread,null,2));
+      setImportText(JSON.stringify(thread,null,2));
       setReviewImport(true);
       // Analysis is optional; successful preservation must never depend on an AI quota.
     } catch (err: any) {
@@ -423,7 +399,7 @@ export default function App() {
           <span>{toastMessage}</span>
         </div>
       )}
-      {reviewImport&&<ImportReview existing={corpus} initialText={quickUrl} sourceUrl={sharedSourceUrl} onClose={closeImportReview} onSave={threads=>{setCorpus(old=>[...threads,...old]);setReviewImport(false);setQuickUrl('');setSharedSourceUrl('');setQuickCaptureError(null);setActiveThread(threads[0]);openPage('capture');setCaptureNotice('Reviewed import saved. Original records preserved.');}}/>}
+      {reviewImport&&<ImportReview existing={corpus} initialText={importText} sourceUrl={sharedSourceUrl} onClose={closeImportReview} onSave={threads=>{setCorpus(old=>[...threads,...old]);setReviewImport(false);setImportText('');setQuickUrl('');setSharedSourceUrl('');setQuickCaptureError(null);setActiveThread(threads[0]);openPage('capture');setCaptureNotice('Reviewed import saved. Original records preserved.');}}/>}
       {accountOpen && <ChatGPTConnectionPanel onClose={() => setAccountOpen(false)} />}
       {cloud && !libraryReady && <div className="fixed inset-0 z-[90] bg-white/90 grid place-items-center"><p className="text-slate-700 font-semibold">Opening your private library…</p></div>}
       {/* Main Header */}
@@ -448,13 +424,13 @@ export default function App() {
       {/* Workspace Area */}
       <main className="cg-main flex-1 w-full p-4 sm:p-6 space-y-5">
         <aside className="cg-storage-strip" aria-label="Early access and storage"><span><strong>Saved in this browser.</strong> Back up before clearing browser data.</span><button type="button" onClick={()=>openPage('export')}>Export backup</button><details><summary>Storage & privacy</summary><p>Use a separate browser profile on shared devices. Browser-local storage is not cloud synchronization.</p><a href="/privacy/">Read privacy information</a><a href="/founding/">Founding Member preview · payments unavailable</a></details></aside>
-        {['capture','analyze','export'].includes(page)&&<GuidedWorkflow current={page==='export'?3:page==='analyze'?2:activeThread?1:0} hasSource={corpus.length>0} onImport={()=>setReviewImport(true)} onReview={()=>{if(corpus.length){setActiveThread(activeThread||corpus[0]);setWorkspaceTab('transcript');openPage('capture');}}} onAnalyze={()=>openPage('analyze')} onExport={()=>openPage('export')}/>}
+
         {storageError&&<div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-900">{storageError} {storageLoadFailed.current&&<button type="button" className="underline font-bold" onClick={()=>downloadText(localStorage.getItem(STORAGE_KEY)||'','chatgrab-preserved-storage.json','application/json')}>Download preserved storage</button>} <button type="button" className="underline font-bold" onClick={()=>openPage('export')}>Open backup exports</button></div>}
         {(page === 'library' || page === 'organize') ? (
           <LibraryExplorer key={accountUser?.id || 'guest'} threads={corpus} storageScope={accountUser?.id || 'guest'} analysis={false}
             onBack={()=>openPage('workspace')} onRenameThread={handleRenameThread}
             onOpenThread={(thread,tab)=>{setActiveThread(thread);setWorkspaceTab(tab);openPage('capture');}}
-            onImport={()=>setIsSupportOpen(true)} onOpenLegacy={()=>setIsCorpusOpen(true)} onToggleFavorite={id=>setCorpus(old=>old.map(t=>t.id===id?{...t,isFavorite:!t.isFavorite}:t))} />
+            onImport={()=>{setImportText('');setSharedSourceUrl('');setReviewImport(true);}} onOpenLegacy={()=>setIsCorpusOpen(true)} onToggleFavorite={id=>setCorpus(old=>old.map(t=>t.id===id?{...t,isFavorite:!t.isFavorite}:t))} />
         ) : (page === 'artifacts' || page === 'support') ? (
           <SupportMaterialModal inline isOpen onClose={()=>openPage('workspace')} threads={corpus} activeThread={activeThread} onAssetLinked={handleAssetLinked}/>
         ) : page === 'analyze' ? (
@@ -466,34 +442,18 @@ export default function App() {
         ) : page === 'bridge' ? (
           <CrewBridge threads={corpus}/>
         ) : page === 'export' ? (
-          <section className="cg-destination"><h1>Export &amp; Recover</h1><p>Keep a portable backup of your ChatGrab library, or bring in your ChatGPT data export.</p><PortableBackupPanel threads={corpus} localOnly={!accountUser&&!storageLoadFailed.current} onRestore={next=>{storageLoadFailed.current=false;setCorpus(next);setActiveThread(null);}}/><div className="cg-destination-panel"><h2>Bring in ChatGPT account data</h2><ol><li><a href="https://privacy.openai.com/" target="_blank" rel="noopener noreferrer">Request a data export from OpenAI ↗</a>. ChatGrab cannot check the request status.</li><li>When OpenAI emails you, download and keep the original ZIP.</li><li>Unzip it on your device, then import conversations.json. Direct ZIP import is not supported yet.</li></ol><button onClick={()=>{setQuickUrl('');setSharedSourceUrl('');setReviewImport(true);}}>Import ChatGPT export file</button><p>ChatGPT account exports and ChatGrab library backups are different. Browser-local libraries do not automatically sync between devices.</p></div><details className="cg-export-formats"><summary>Other export formats</summary><div className="cg-destination-panel"><h2>Library backup</h2><p>{corpus.length} saved conversations. Supporting file originals remain in this browser; download those separately from Artifacts.</p><DownloadFile text={JSON.stringify(corpus,null,2)} filename={`chatgrab-library-${new Date().toISOString().slice(0,10)}.json`} type="application/json" disabled={!corpus.length} className="inline-block border rounded-lg px-4 py-3 mt-3 text-blue-700 font-bold">Download library JSON</DownloadFile></div><div className="cg-destination-panel"><h2>Conversation exports</h2>{corpus.length?corpus.map(thread=><div className="cg-export-row" key={thread.id}><div><strong>{thread.title}</strong><small>{thread.messages.length} messages · {new Date(thread.capturedAt).toLocaleString()}</small></div><button onClick={()=>{setActiveThread(thread);setIsExportOpen(true);}}>Export {thread.title}</button></div>):<p>Capture a conversation to enable exports.</p>}</div></details></section>
+          <section className="cg-destination"><h1>Export &amp; Recover</h1><p>Keep a portable backup of your ChatGrab library, or bring in your ChatGPT data export.</p><PortableBackupPanel threads={corpus} localOnly={!accountUser&&!storageLoadFailed.current} onRestore={next=>{storageLoadFailed.current=false;setCorpus(next);setActiveThread(null);}}/><div className="cg-destination-panel"><h2>Bring in ChatGPT account data</h2><ol><li><a href="https://privacy.openai.com/" target="_blank" rel="noopener noreferrer">Request a data export from OpenAI ↗</a>. ChatGrab cannot check the request status.</li><li>When OpenAI emails you, download and keep the original ZIP.</li><li>Unzip it on your device, then import conversations.json. Direct ZIP import is not supported yet.</li></ol><button onClick={()=>{setImportText('');setSharedSourceUrl('');setReviewImport(true);}}>Import ChatGPT export file</button><p>ChatGPT account exports and ChatGrab library backups are different. Browser-local libraries do not automatically sync between devices.</p></div><details className="cg-export-formats"><summary>Other export formats</summary><div className="cg-destination-panel"><h2>Library backup</h2><p>{corpus.length} saved conversations. Supporting file originals remain in this browser; download those separately from Artifacts.</p><DownloadFile text={JSON.stringify(corpus,null,2)} filename={`chatgrab-library-${new Date().toISOString().slice(0,10)}.json`} type="application/json" disabled={!corpus.length} className="inline-block border rounded-lg px-4 py-3 mt-3 text-blue-700 font-bold">Download library JSON</DownloadFile></div><div className="cg-destination-panel"><h2>Conversation exports</h2>{corpus.length?corpus.map(thread=><div className="cg-export-row" key={thread.id}><div><strong>{thread.title}</strong><small>{thread.messages.length} messages · {new Date(thread.capturedAt).toLocaleString()}</small></div><button onClick={()=>{setActiveThread(thread);setIsExportOpen(true);}}>Export {thread.title}</button></div>):<p>Capture a conversation to enable exports.</p>}</div></details></section>
         ) : page === 'settings' ? (
           <section className="cg-destination"><h1>Settings</h1><div className="cg-destination-panel"><h2>Account and storage</h2><p>{accountUser?'Your conversation library is linked to your account.':'Your conversation library is saved in this browser.'} Supporting file originals are stored locally in IndexedDB.</p><button onClick={()=>setAccountOpen(true)}>ChatGPT connection</button><button onClick={()=>openPage('export')}>Backup and export</button></div><div className="cg-destination-panel"><h2>Navigation</h2><p>The desktop sidebar preference is saved on this device.</p><button onClick={toggleSidebar}>{sidebarCollapsed?'Expand desktop sidebar':'Collapse desktop sidebar'}</button><button onClick={()=>openPage('guide')}>Open capture guide</button></div></section>
         ) : page === 'plugin' ? (<PluginPage onNavigate={openPage}/>) : page === 'capture' ? (<div className="cg-capture-original">
         {/* If no conversation is active: visual landing workspace */}
         <>
           <div className="space-y-5 my-1">
-            <section className="cg-hero cg-capture-hero relative overflow-hidden rounded-[2rem] shadow-sm">
-              <div className="cg-intake-intro"><div className="text-sm font-bold text-blue-700">Your source workspace</div><h1>{corpus.length?'Your source is ready to review.':'Keep the messages. Keep the meaning.'}</h1><p>{corpus.length?'Check the original, then prepare a request for your own ChatGPT account.':'Paste a ChatGPT share link below, or import a conversation file or copied text. Review the messages before saving.'}</p><div className="cg-intake-actions">{corpus.length>0&&<button type="button" className="cg-intake-primary" onClick={()=>openPage('analyze')}>Analyze selected source</button>}<button type="button" className={corpus.length?'cg-intake-secondary':'cg-intake-primary'} aria-label="Import a conversation or source file" onClick={()=>setReviewImport(true)}>{corpus.length?'Import another source':'Import source'}</button></div></div>
-              {captureNotice&&<p role="status" className="cg-intake-notice">{captureNotice}</p>}
-              <div className="cg-share-entry"><h2>Import a ChatGPT conversation</h2><p>In ChatGPT, choose Share → Copy link, then paste it below.</p>
-              <form id="cg-capture" onSubmit={handleQuickCaptureSubmit} className="cg-capture relative mx-5 sm:mx-9 lg:mx-12 mb-7 sm:mb-9 p-3 sm:p-4 rounded-2xl bg-white/95 border border-blue-100 shadow-[0_12px_35px_rgba(29,78,216,.10)] grid lg:grid-cols-[1fr_auto] gap-2">
-                <div className="flex items-center gap-2 px-3 h-12 rounded-xl border border-slate-200 bg-white">
-                  <Share2 className="w-4 h-4 text-blue-600 shrink-0" />
-                  <input aria-label="ChatGPT share link or conversation text" value={quickUrl} onChange={e => { setQuickUrl(e.target.value); setQuickCaptureError(null); setCaptureNotice(null); }} placeholder="https://chatgpt.com/share/…" className="w-full bg-transparent outline-none text-sm text-slate-800 placeholder:text-slate-400" />
-                </div>
-                <button type="submit" disabled={isQuickCapturing} className="h-12 px-5 rounded-xl bg-[#0d5ed7] hover:bg-[#084fb9] text-white text-sm font-bold flex items-center justify-center gap-2">{isQuickCapturing ? "Reading share link…" : "Import share link"} <ArrowRight className="w-4 h-4" /></button>
-
-                {quickCaptureError && <div role="alert" className="lg:col-span-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{quickCaptureError}<ol><li><a href={extractPublicShareUrl(quickUrl)||sharedSourceUrl||"https://chatgpt.com/"} target="_blank" rel="noopener noreferrer">Open your conversation in ChatGPT ↗</a></li><li>Copy the message text, then come back here.</li></ol><button type="button" className="block underline font-bold mt-2" onClick={()=>{setSharedSourceUrl(extractPublicShareUrl(quickUrl)||sharedSourceUrl);setReviewImport(true);}}>Paste conversation text instead</button><p>Your library has not changed. Only the text you provide will be saved; a valid supplied share link stays attached.</p></div>}
-                <details className="cg-secondary-intake lg:col-span-2"><summary>Other intake options · batches and artifacts</summary><div className="flex flex-wrap gap-2 pt-3">
-                  <button type="button" onClick={() => setIsSupportOpen(true)} className="px-3 py-2 text-sm font-semibold text-blue-800 bg-blue-50 rounded-lg">Import image / artifact</button>
-                  <button type="button" onClick={() => setBatchMode(!batchMode)} className="px-3 py-2 text-sm font-bold text-white bg-slate-800 rounded-lg">{batchMode ? 'Single link' : 'Batch process'}</button>
-                </div>
-                {batchMode && <div className="cg-batch-form lg:col-span-2 space-y-2"><p className="text-sm text-slate-600">Import up to 100 public /share/ links, one per line. The queue continues while you use other pages in this tab.</p><textarea aria-label="Batch share links" maxLength={65000} value={batchInput} onChange={e=>setBatchInput(e.target.value)} rows={4} className="w-full border border-slate-300 rounded-xl p-3 text-sm" placeholder="One public share URL per line"/><button type="button" disabled={!batchInput.trim()||!libraryReady||isQuickCapturing||batchState.running||batchState.items.some(item=>item.status==='queued')} className="cg-batch-start bg-blue-700 disabled:opacity-50 text-white px-4 py-2 rounded-lg" onClick={()=>{try{batchQueue.start(batchInput);setQuickCaptureError(null);}catch(error){setQuickCaptureError(error instanceof Error?error.message:'Could not start imports.');}}}>Capture batch</button></div>}
-                </details><p className="lg:col-span-2 cg-share-caveat">If ChatGPT returns only a link preview, we’ll help you import the copied messages. No API key required.</p>
-              </form>
-              </div>
-            </section>
+            <IntuitiveIntake url={quickUrl} onUrl={value=>{setQuickUrl(value);setSharedSourceUrl('');setQuickCaptureError(null);setCaptureNotice(null);}} onRetrieve={handleQuickCaptureSubmit} busy={isQuickCapturing} error={quickCaptureError} notice={captureNotice} sourceUrl={sharedSourceUrl} onReview={text=>{setImportText(text);setReviewImport(true);}} onFile={file=>void importConversationFile(file)} hasSources={corpus.length>0} onNavigate={openPage}>
+              <button type="button" onClick={()=>setIsSupportOpen(true)}>Import image / artifact</button>
+              <button type="button" onClick={()=>setBatchMode(!batchMode)}>{batchMode?'Hide batch input':'Batch process'}</button>
+              {batchMode&&<div className="cg-batch-form"><p>Import up to 100 public /share/ links, one per line. The queue continues in this tab.</p><textarea aria-label="Batch share links" maxLength={65000} value={batchInput} onChange={e=>setBatchInput(e.target.value)} rows={4}/><button type="button" disabled={!batchInput.trim()||!libraryReady||isQuickCapturing||batchState.running||batchState.items.some(item=>item.status==='queued')} onClick={()=>{try{batchQueue.start(batchInput);setQuickCaptureError(null);}catch(error){setQuickCaptureError(error instanceof Error?error.message:'Could not start imports.');}}}>Capture batch</button></div>}
+            </IntuitiveIntake>
             {corpus.length>0?<section id="cg-workspace" className="cg-workspace rounded-[1.75rem] border border-slate-200 bg-white/95 p-5 sm:p-7 shadow-sm">
               <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
                 <div><div className="text-[11px] font-bold uppercase tracking-[.2em] text-blue-600">Continuity library</div><h3 className="text-2xl font-black text-[#102a56]">Saved sources</h3><p className="text-sm text-slate-500">Captured conversations, organized and ready for review.</p></div>
@@ -609,6 +569,7 @@ export default function App() {
             {workspaceTab === 'portions' && (
               <AdaptivePortionsView
                 thread={activeThread}
+                onOpenAnalysis={()=>openPage('analyze')}
                 onOpenAssistantWithPortion={(portion) => {
                   setIsChatbotOpen(true);
                   showToast(`Assistant opened for ${portion.title}`);
@@ -707,6 +668,7 @@ export default function App() {
         activeThread={activeThread}
         threads={corpus}
         page={navigationPage}
+        onManualReview={()=>{setIsChatbotOpen(false);openPage('analyze');}}
       />
     </div>
     </ReviewStorageContext.Provider>

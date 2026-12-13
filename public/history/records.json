@@ -12,9 +12,10 @@
         "sha": "e420f85197353fe2cd7cd95db84bcf88a4a9e5ad",
         "target": "production",
         "access": {
-          "state": "public",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "screenshot": {
           "src": "/history/screenshots/dpl_DSntimmyywjuZt7yXfLkN8No7FWd.png",
@@ -25,7 +26,14 @@
           "sha256": "f018d5d2b16e4af172619685ef7959d82aefee4c7b83c53ab9b26f0537dd8f1a"
         },
         "originalCommitMessage": "Merge pull request #23 from DrDoohicky/codex/live-analysis-repair-001\n\nPreserve unknown roles for legacy capsule imports",
-        "title": "Preserve unknown roles for legacy capsule imports"
+        "title": "Preserve unknown roles for legacy capsule imports",
+        "accessHistory": [
+          {
+            "state": "public",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_Bq7HEHkjqmbBA6WKJWJUSHPs5k84",
@@ -37,12 +45,20 @@
         "sha": "1effaef624db99353793e086deb894e6d14e02f5",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Keep legacy capsule roles unknown and support managed browser certificate trust",
-        "title": "Keep legacy capsule roles unknown and support managed browser certificate trust"
+        "title": "Keep legacy capsule roles unknown and support managed browser certificate trust",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_wfCAV9ivLtuFVE1BgCJ1PrkfMhLD",
@@ -54,9 +70,10 @@
         "sha": "827ca83f73b6846aa631505185834c50e25386c1",
         "target": "production",
         "access": {
-          "state": "public",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 410,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "screenshot": {
           "src": "/history/screenshots/dpl_wfCAV9ivLtuFVE1BgCJ1PrkfMhLD.png",
@@ -67,7 +84,14 @@
           "sha256": "f018d5d2b16e4af172619685ef7959d82aefee4c7b83c53ab9b26f0537dd8f1a"
         },
         "originalCommitMessage": "Merge pull request #22 from DrDoohicky/codex/live-analysis-repair-001\n\nRepair live analysis review, capsule provenance and clipboard recovery",
-        "title": "Repair live analysis review, capsule provenance and clipboard recovery"
+        "title": "Repair live analysis review, capsule provenance and clipboard recovery",
+        "accessHistory": [
+          {
+            "state": "public",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_79WBcwLckv637C5Av9JehuJCehDo",
@@ -79,9 +103,10 @@
         "sha": "827ca83f73b6846aa631505185834c50e25386c1",
         "target": "production",
         "access": {
-          "state": "public",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "screenshot": {
           "src": "/history/screenshots/dpl_79WBcwLckv637C5Av9JehuJCehDo.png",
@@ -92,7 +117,14 @@
           "sha256": "f018d5d2b16e4af172619685ef7959d82aefee4c7b83c53ab9b26f0537dd8f1a"
         },
         "originalCommitMessage": "Merge pull request #22 from DrDoohicky/codex/live-analysis-repair-001\n\nRepair live analysis review, capsule provenance and clipboard recovery",
-        "title": "Repair live analysis review, capsule provenance and clipboard recovery"
+        "title": "Repair live analysis review, capsule provenance and clipboard recovery",
+        "accessHistory": [
+          {
+            "state": "public",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_9r3M9YVM15rQnfZ9zb4TXmSEE6nJ",
@@ -104,12 +136,20 @@
         "sha": "55f5611edeec3a47fbc638dd6f79ff67ea342f6c",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Repair capsule analysis review, clipboard fallback and retained recovery",
-        "title": "Repair capsule analysis review, clipboard fallback and retained recovery"
+        "title": "Repair capsule analysis review, clipboard fallback and retained recovery",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_ERYgmDfTscf3H8cLWsSgstmYPat6",
@@ -121,12 +161,20 @@
         "sha": "1a89e7d0b22b2ec4de55f5b119cb03307d746ccc",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Allow browser acceptance to trust the managed workspace proxy certificate",
-        "title": "Allow browser acceptance to trust the managed workspace proxy certificate"
+        "title": "Allow browser acceptance to trust the managed workspace proxy certificate",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_8rEdRDZfcSgcLBuBFndrYtYrBcWa",
@@ -138,9 +186,10 @@
         "sha": "f6eb0d391838f4fed1fedda915b89cb44ead2819",
         "target": "production",
         "access": {
-          "state": "public",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "screenshot": {
           "src": "/history/screenshots/dpl_8rEdRDZfcSgcLBuBFndrYtYrBcWa.png",
@@ -151,7 +200,14 @@
           "sha256": "f018d5d2b16e4af172619685ef7959d82aefee4c7b83c53ab9b26f0537dd8f1a"
         },
         "originalCommitMessage": "Merge pull request #21 from DrDoohicky/codex/nov18-chatgrab-functional-release\n\nRestore reviewed capsule intake and release the consolidated ChatGrab workspace",
-        "title": "Restore reviewed capsule intake and release the consolidated ChatGrab workspace"
+        "title": "Restore reviewed capsule intake and release the consolidated ChatGrab workspace",
+        "accessHistory": [
+          {
+            "state": "public",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_8tosDgRfiqyBuvPKHoYghAni2gr3",
@@ -163,12 +219,20 @@
         "sha": "fbd5ff013b9732423fd13aa7b81581646fc9dcdb",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Verify capsule recovery, consolidate reviewed intake, and record release evidence",
-        "title": "Verify capsule recovery, consolidate reviewed intake, and record release evidence"
+        "title": "Verify capsule recovery, consolidate reviewed intake, and record release evidence",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_BtGsEtJhAygWZ7S7dLSpDFJN4MEG",
@@ -180,12 +244,20 @@
         "sha": "db5205a0557eb8eab738e439f508ec075cd1ee61",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Add corrected illustrated engineering overview to tour preview",
-        "title": "Add corrected illustrated engineering overview to tour preview"
+        "title": "Add corrected illustrated engineering overview to tour preview",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_EUgQrbGLGP7u9eNhMF4EPB9roa6z",
@@ -197,12 +269,20 @@
         "sha": "64b0842321068826ba0e6a6a8af7b9980520d235",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Add source-linked packet categories and floating-tile style preview",
-        "title": "Add source-linked packet categories and floating-tile style preview"
+        "title": "Add source-linked packet categories and floating-tile style preview",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_9BtDkcrpgN3QMABM59ejDKZtrVsc",
@@ -214,12 +294,20 @@
         "sha": "0ed404ed1e08ab54cbc1d9266bd9fc11389cc2e6",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Record local browser evidence for explanatory copy preview",
-        "title": "Record local browser evidence for explanatory copy preview"
+        "title": "Record local browser evidence for explanatory copy preview",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_2icaS9E4vLnXb6qWAQu84ewAZWBv",
@@ -231,12 +319,20 @@
         "sha": "60cff02d0ba85cba607282cf131c9af1b8b09eb6",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Explain ChatGrab workflows through meaning, benefit and practical steps",
-        "title": "Explain ChatGrab workflows through meaning, benefit and practical steps"
+        "title": "Explain ChatGrab workflows through meaning, benefit and practical steps",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_4bfQwnjvV7NpQae4tMyosn6LjKRk",
@@ -248,12 +344,20 @@
         "sha": "903f8c21cdcd18fff53422fe154fe5154027c40d",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Record verified live branding, plugin guide and launcher release",
-        "title": "Record verified live branding, plugin guide and launcher release"
+        "title": "Record verified live branding, plugin guide and launcher release",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_CscpyvSTL1dnRDPcrNjJVcuT98Zs",
@@ -265,9 +369,10 @@
         "sha": "5ef8998eb5f28cae71584d6d6c8d31df45fb6dba",
         "target": "production",
         "access": {
-          "state": "public",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "screenshot": {
           "src": "/history/screenshots/dpl_CscpyvSTL1dnRDPcrNjJVcuT98Zs.png",
@@ -278,7 +383,14 @@
           "sha256": "39f4711821a6fa6981d808b5098f27797f335b97d2b383228d6536a8fec41ca3"
         },
         "originalCommitMessage": "Release supplied ChatGrab branding, plugin guide and edge quick access\n\nRefresh ChatGrab header and add plugin guide with right-edge quick access",
-        "title": "Release supplied ChatGrab branding, plugin guide and edge quick access"
+        "title": "Release supplied ChatGrab branding, plugin guide and edge quick access",
+        "accessHistory": [
+          {
+            "state": "public",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_Hj8UCs8VRXWg1PW1576bUBHzEsNt",
@@ -290,12 +402,20 @@
         "sha": "5ef8998eb5f28cae71584d6d6c8d31df45fb6dba",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Release supplied ChatGrab branding, plugin guide and edge quick access\n\nRefresh ChatGrab header and add plugin guide with right-edge quick access",
-        "title": "Release supplied ChatGrab branding, plugin guide and edge quick access"
+        "title": "Release supplied ChatGrab branding, plugin guide and edge quick access",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_G5UbDpRf8i88XHTFVFAVoJRCUjm2",
@@ -307,12 +427,20 @@
         "sha": "f25dc929e766a59da6c0bef50631461171b5f272",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Refresh ChatGrab branding and add plugin page with accessible edge launcher",
-        "title": "Refresh ChatGrab branding and add plugin page with accessible edge launcher"
+        "title": "Refresh ChatGrab branding and add plugin page with accessible edge launcher",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_5Y41BJGKChKKTyRYDcCD2VWk14si",
@@ -324,12 +452,20 @@
         "sha": "f25dc929e766a59da6c0bef50631461171b5f272",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Refresh ChatGrab branding and add plugin page with accessible edge launcher",
-        "title": "Refresh ChatGrab branding and add plugin page with accessible edge launcher"
+        "title": "Refresh ChatGrab branding and add plugin page with accessible edge launcher",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_8FnXKmGDFVmvZkzvirQoT7kkUohy",
@@ -358,12 +494,20 @@
         "sha": "c567f7802ac05935a97d08f2825acd05201dc2a9",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Deliver private plugin connection kit and exact host acceptance blocker",
-        "title": "Deliver private plugin connection kit and exact host acceptance blocker"
+        "title": "Deliver private plugin connection kit and exact host acceptance blocker",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_dLSzUfRMZcHuBhHVifg6Fz7KyuoJ",
@@ -375,12 +519,20 @@
         "sha": "917cd1f59583e02f118b769cecacc2a908207120",
         "target": null,
         "access": {
-          "state": "sign-in",
-          "httpStatus": 200,
-          "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          "state": "unavailable",
+          "httpStatus": 404,
+          "checkedAt": "2026-12-13",
+          "method": "Ordinary unauthenticated HTTP HEAD; no protection bypass"
         },
         "originalCommitMessage": "Record verified production acceptance and strengthen restore rollback evidence",
-        "title": "Record verified production acceptance and strengthen restore rollback evidence"
+        "title": "Record verified production acceptance and strengthen restore rollback evidence",
+        "accessHistory": [
+          {
+            "state": "sign-in",
+            "httpStatus": 200,
+            "checkedAt": "2026-11-18T12:25:04.618774+00:00"
+          }
+        ]
       },
       {
         "id": "dpl_BvLkQGScaRb4HHp7ixwb3TAyrzt5",

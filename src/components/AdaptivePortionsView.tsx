@@ -87,7 +87,7 @@ export const AdaptivePortionsView: React.FC<AdaptivePortionsViewProps> = ({
         result.push({
           id: `portion-turn-${pIdx}`,
           title: `Portion ${pIdx}: ${titleSnippet}...`,
-          summary: `Chronological block containing messages #${start + 1} through #${end + 1}. Covers user inquiries, code revisions, and assistant responses.`,
+          summary: `Chronological block containing messages #${start + 1} through #${end + 1}. No topic or decision detection is performed.`,
           startIndex: start,
           endIndex: end,
           messageCount: slice.length,
@@ -156,54 +156,23 @@ export const AdaptivePortionsView: React.FC<AdaptivePortionsViewProps> = ({
       result.push({
         id: `portion-semantic-fallback-${i + 1}`,
         title: `Phase ${i + 1}: ${sampleTopic || 'Milestone Development'}`,
-        summary: `Strategic portion analyzing messages #${start + 1} to #${end + 1}. Focuses on specifications, implementation steps, and architecture details.`,
+        summary: `Local reading group: messages #${start + 1} to #${end + 1}. Grouped by message position, not by AI meaning.`,
         startIndex: start,
         endIndex: end,
         messageCount: slice.length,
-        keyTopics: ['Architecture', 'Execution', `Milestone ${i + 1}`],
-        decisions: ['Established milestone objectives and code structure.'],
+        keyTopics: [`Messages ${start + 1}–${end + 1}`],
+        decisions: ['No decisions inferred. Review the original messages.'],
       });
     }
 
     return result;
   };
 
-  // Fetch AI Semantic Portions via ChatGPT endpoint
-  const fetchSemanticPortions = async () => {
-    if (!thread || thread.messages.length === 0) return;
-    setIsLoading(true);
-
-    try {
-      const res = await fetch('/api/adaptive-portions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: thread.title,
-          messages: thread.messages,
-          granularity,
-        }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.success && Array.isArray(data.portions) && data.portions.length > 0) {
-        setPortions(data.portions);
-        if (!selectedPortionId || !data.portions.some((p: AdaptivePortion) => p.id === selectedPortionId)) {
-          setSelectedPortionId(data.portions[0].id);
-        }
-      } else {
-        // Fallback to heuristic semantic portions
-        const fallback = generateHeuristicPortions('semantic', thread.messages);
-        setPortions(fallback);
-        if (fallback.length > 0) setSelectedPortionId(fallback[0].id);
-      }
-    } catch (err) {
-      console.warn('Semantic portions fetch failed, using heuristic layout:', err);
-      const fallback = generateHeuristicPortions('semantic', thread.messages);
-      setPortions(fallback);
-      if (fallback.length > 0) setSelectedPortionId(fallback[0].id);
-    } finally {
-      setIsLoading(false);
-    }
+  // Local reading groups are positional, not AI-detected topics or findings.
+  const fetchSemanticPortions = () => {
+    const groups = generateHeuristicPortions('semantic', thread.messages);
+    setPortions(groups);
+    setSelectedPortionId(groups[0]?.id || null);
   };
 
   // Recalculate portions on mount or mode change
@@ -234,50 +203,6 @@ export const AdaptivePortionsView: React.FC<AdaptivePortionsViewProps> = ({
       (m) => m.content.toLowerCase().includes(q) || m.role.toLowerCase().includes(q)
     );
   }, [activePortionMessages, searchQuery]);
-
-  // Deep analyze a specific portion with ChatGPT
-  const handleAnalyzePortion = async (portion: AdaptivePortion) => {
-    setAnalyzingPortionId(portion.id);
-    try {
-      const snippet = thread.messages
-        .slice(portion.startIndex, portion.endIndex + 1)
-        .map((m) => `${m.role.toUpperCase()}: ${m.content.slice(0, 400)}`)
-        .join('\n\n---\n\n');
-
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: [
-            {
-              role: 'user',
-              content: `Provide a focused executive analysis for Portion "${portion.title}" (messages #${portion.startIndex + 1} to #${portion.endIndex + 1}):
-1. Key architectural or strategic decisions reached
-2. Potential gaps, risks, or unverified claims
-3. Immediate actionable next steps
-
-Transcript snippet:
-${snippet.slice(0, 15000)}`,
-            },
-          ],
-          role: 'synthesizer',
-          model: 'chatgpt-account',
-        }),
-      });
-
-      const data = await res.json();
-      if (res.ok && data.success && data.reply) {
-        setPortionAnalysisMap((prev) => ({
-          ...prev,
-          [portion.id]: data.reply,
-        }));
-      }
-    } catch (err: any) {
-      console.error(err);
-    } finally {
-      setAnalyzingPortionId(null);
-    }
-  };
 
   const handleCopyPortion = (portion: AdaptivePortion) => {
     const msgs = thread.messages.slice(portion.startIndex, portion.endIndex + 1);
@@ -352,10 +277,10 @@ ${snippet.slice(0, 15000)}`,
                     ? 'bg-white text-blue-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
-                title="AI-detected milestone and topic shifts"
+                title="Local groups based on message position; no AI topic detection"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>AI Semantic</span>
+                <span>Reading sections</span>
               </button>
 
               <button
@@ -601,17 +526,17 @@ ${snippet.slice(0, 15000)}`,
 
                   <button
                     type="button"
-                    onClick={() => handleAnalyzePortion(activePortion)}
-                    disabled={analyzingPortionId === activePortion.id}
+                    onClick={() => onOpenAnalysis?.()}
+                    disabled={!onOpenAnalysis}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium border border-white/10 transition-colors cursor-pointer"
-                    title="Run deep analysis on this slice"
+                    title="Open manual analysis; select the messages to include"
                   >
                     {analyzingPortionId === activePortion.id ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-300" />
                     ) : (
                       <BarChart2 className="w-3.5 h-3.5 text-amber-300" />
                     )}
-                    <span>{analyzingPortionId === activePortion.id ? 'Analyzing Slice...' : 'Deep Analyze Portion'}</span>
+                    <span>{analyzingPortionId === activePortion.id ? 'Analyzing Slice...' : 'Open manual analysis'}</span>
                   </button>
 
                   <button
