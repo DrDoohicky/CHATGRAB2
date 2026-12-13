@@ -1,0 +1,11 @@
+{
+  "hostedStripeTestPayment": "PASS",
+  "serverVerified1900USD": "PASS",
+  "repeatVerification": "PASS",
+  "crossBrowserReceiptDenied": "PASS",
+  "desktopMobile": "PASS",
+  "localTestEntitlement": "test-active",
+  "declineThenRetry": "PASS",
+  "realMoney": false,
+  "membershipActivated": false
+}

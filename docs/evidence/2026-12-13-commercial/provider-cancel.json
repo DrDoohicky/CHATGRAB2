@@ -1,0 +1,7 @@
+{
+  "actualProviderCancel": "PASS",
+  "sameBrowserRetry": "PASS",
+  "sameSessionIdempotency": "PASS",
+  "realMoney": false,
+  "membershipActivated": false
+}
