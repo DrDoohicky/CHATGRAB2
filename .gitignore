@@ -14,3 +14,11 @@ evidence/explorer-preview.png
 evidence/
 patch-issue.py
 .chatgrab-bridge/
+
+# Also ignore dependency directories linked into isolated audit worktrees.
+node_modules
+
+.vercel/
+
+/public/chatgpt-app/panel.js
+/public/chatgpt-app/index.html

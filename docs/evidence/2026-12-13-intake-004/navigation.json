@@ -1,0 +1,812 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "fixture": "Synthetic navigation library; one genuine authorized instruction for manual paste test",
+  "navigation": [
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Capture",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": false
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Workspace",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Library",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Chat Analysis",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Reintegrate",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Artifacts",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Export",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Take the Tour",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Crew bridge",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Version history",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "ChatGPT plugin",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Visual guide",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": false,
+      "destination": "Settings",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Capture",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": false
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Workspace",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Library",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Chat Analysis",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Reintegrate",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Artifacts",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Export",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Take the Tour",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Crew bridge",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Version history",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "ChatGPT plugin",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Visual guide",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 320,
+      "populated": true,
+      "destination": "Settings",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Capture",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": false
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Workspace",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Library",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Chat Analysis",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Reintegrate",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Artifacts",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Export",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Take the Tour",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Crew bridge",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Version history",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "ChatGPT plugin",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Visual guide",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": false,
+      "destination": "Settings",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Capture",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": false
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Workspace",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Library",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Chat Analysis",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Reintegrate",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Artifacts",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Export",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Take the Tour",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Crew bridge",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Version history",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "ChatGPT plugin",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Visual guide",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 390,
+      "populated": true,
+      "destination": "Settings",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Capture",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": false
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Workspace",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Library",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Chat Analysis",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Reintegrate",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Artifacts",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Export",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Take the Tour",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Crew bridge",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Version history",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "ChatGPT plugin",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Visual guide",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": false,
+      "destination": "Settings",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Capture",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": false
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Workspace",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Library",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Chat Analysis",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Reintegrate",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Artifacts",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Export",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Take the Tour",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Crew bridge",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Version history",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "ChatGPT plugin",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Visual guide",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    },
+    {
+      "width": 1440,
+      "populated": true,
+      "destination": "Settings",
+      "status": "PASS",
+      "directReload": true,
+      "backForward": true
+    }
+  ],
+  "internalLinks": [
+    {
+      "url": "/privacy/",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/founding/",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/history/releases.html",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/history/",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/downloads/ChatGrab-Production-Kit.zip",
+      "status": 200,
+      "type": "application/zip"
+    },
+    {
+      "url": "/workspace?page=workspace",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/workspace?page=reintegrate",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/media/ChatGrab_Continuity_Framework.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "/media/ChatGrab-Engineering-Overview.pdf",
+      "status": 200,
+      "type": "application/pdf"
+    },
+    {
+      "url": "/",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/workspace?page=plugin",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/chatgpt-app/",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "/video/ChatGrab_Power_Companion.mp4",
+      "status": 200,
+      "type": "video/mp4"
+    },
+    {
+      "url": "/workspace?page=guide",
+      "status": 200,
+      "type": "text/html; charset=UTF-8"
+    }
+  ],
+  "externalLinksRequiringSeparateAvailabilityCheck": [
+    "https://aichatlab.app/",
+    "https://chatgpt.com/",
+    "https://gemini.google.com/app",
+    "https://privacy.openai.com/",
+    "https://aichatlab.app/history/",
+    "https://chatgrab-analysis-archiver-8vsnpv5l2-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/e420f85197353fe2cd7cd95db84bcf88a4a9e5ad",
+    "https://chatgrab-analysis-archiver-926et3grh-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/1effaef624db99353793e086deb894e6d14e02f5",
+    "https://chatgrab-analysis-archiver-q6ylhrant-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/827ca83f73b6846aa631505185834c50e25386c1",
+    "https://chatgrab-analysis-archiver-ifhkkqq6v-inetatlanta.vercel.app/",
+    "https://chatgrab-analysis-archiver-jiup4k676-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/55f5611edeec3a47fbc638dd6f79ff67ea342f6c",
+    "https://chatgrab-analysis-archiver-4bxmz6y7m-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/1a89e7d0b22b2ec4de55f5b119cb03307d746ccc",
+    "https://chatgrab-analysis-archiver-6wdrybahf-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/f6eb0d391838f4fed1fedda915b89cb44ead2819",
+    "https://chatgrab-analysis-archiver-2p9bcmsof-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/fbd5ff013b9732423fd13aa7b81581646fc9dcdb",
+    "https://chatgrab-analysis-archiver-ixxj5lq35-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/db5205a0557eb8eab738e439f508ec075cd1ee61",
+    "https://chatgrab-analysis-archiver-c12n2q9u9-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/64b0842321068826ba0e6a6a8af7b9980520d235",
+    "https://chatgrab-analysis-archiver-mjkqq87de-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/0ed404ed1e08ab54cbc1d9266bd9fc11389cc2e6",
+    "https://chatgrab-analysis-archiver-or7d3kycu-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/60cff02d0ba85cba607282cf131c9af1b8b09eb6",
+    "https://chatgrab-analysis-archiver-a7q6t5wij-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/903f8c21cdcd18fff53422fe154fe5154027c40d",
+    "https://chatgrab-analysis-archiver-8rgf5w8u2-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/5ef8998eb5f28cae71584d6d6c8d31df45fb6dba",
+    "https://chatgrab-analysis-archiver-n75wl0n7v-inetatlanta.vercel.app/",
+    "https://chatgrab-analysis-archiver-bsngdl0i1-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/f25dc929e766a59da6c0bef50631461171b5f272",
+    "https://chatgrab-analysis-archiver-mncipiltn-inetatlanta.vercel.app/",
+    "https://chatgrab-analysis-archiver-4r092jqzz-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/49cdd737a20c92dd8954b91787fd423b7cf0994b",
+    "https://chatgrab-analysis-archiver-qvo43aaxw-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/c567f7802ac05935a97d08f2825acd05201dc2a9",
+    "https://chatgrab-analysis-archiver-bzxnqsaf2-inetatlanta.vercel.app/",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/917cd1f59583e02f118b769cecacc2a908207120",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/90bda3fba74011e645714aca4f6bbd1f3378c980",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/eb5f514b591a1338423180b81c1fd70b577a324a",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/322dd81940c53d0f4eef061f6112e5c14ee6a524",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/95f955a9f1d4e38265233778cefb66627a19663c",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/45151ade9cc52a7ff07ddc382083d086ab7ba7ee",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/3630f025f1567ed126f3906466a0033c243f2130",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/5d372d5cd719e1b53006536eab4fd52f201faf29",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/0774d7f063162f7f83f4ac44fd1d6e8c7c4fca4c",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/5d2dd302a00a6ad430e8178108e0ed39371ae613",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/a6d1522715d917921f133d9b7bf807aa29ecfbac",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/e81fca2ee2b7031f364d8f7fa7587246fa799cea",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/d3151fa2310ee0ec721b3018da6e5b7b9981df14",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/94b83dd5a8d0bab8ae130f567e19bd4d0baf17b8",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/63e80c85375b570742f0966db1c9c1a24e2ffb63",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/e605b278bcbf03426c54c0b89ce6b5c42043c172",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/97a248bf352039a9d8cbeecfb32f87455e0ca6d0",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/690d41798ef438fd536cf9fa90f0c1c1924a48a8",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/5276a8920baecda5657e8fe91a74cbe775fb9b96",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/aac9aafb956b7d7fdb24779ed6168442823d923b",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/cbfa3b3d01931d4c87272244f038d898f3de594c",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/1604ea0aa431a7c214c89eebb610140f94a158c3",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/5b351b01391eed88c624cd46d71ba2a391f8a80e",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/e4cf8de9e0bdf5e2e5f9e2bdfc6890f65f555908",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/35ddaefccd77f3d6b573a3ee55768f4ecd4586d1",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/2164bff9e74365fb96717cf8f41dbe7e13751dca",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/d1208ef8a8b0ec1ad8760c4297143cd584c163a0",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/f3c3e2c6f55242da14b97d183bfdcabf2d5c4f77",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/d057d574448dd7c4932d52b208af9e6fa8d45285",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/47aafe3394400fda3a2d53e0ea87fbba96d84605",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/24b11b9b1cb452fe3560ea818b06fdf124169c82",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/78f149697d610447c9303c3835bae3a0b90ab76e",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/7ebf086ad6026bec094f54d11cc3f3818c3d31d6",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/307e696ca006612cf6251c1d2c3775aa43d74d39",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/d698e678890d3eae351437849d1c6870b9a05f65",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/275ca8a98396795ddb813c47fd502404c65bfdcb",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/18b86c172bb897b27028fc334eaeb00768339104",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/93a1ba0e5c5af6c9abe1154be38251a172873005",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/950382e64000454e04c2bd9ead928e7fe5bbd5de",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/b773305b52b8a672f5efc72411b267bac7604c3d",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/a163ddd93a346c859d96023a2578f566dfb12bd4",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/c92e988c73bb8bcd3d82f0823fc48f5dd34d022b",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/d7c829fbe64956d73f076cf1f82f41b50c4f038b",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/026af18ed55ebf546ed4cfb893a01ecf562e9f9e",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/bc3823d5161cb99bebea4fbcc7ff091f1c94f1fb",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/61d07c20562cc3c64512cece1156fddc72309498",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/2d06ae2ff91c2bb01e7c5c63286090ed7d27de63",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/ba80adc43d90da7d534821eaf68065b124c386a3",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/fc227b0209bb1f89991d92bcd408e339a52e1ef2",
+    "https://github.com/DrDoohicky/CHATGRAB2/commit/0cfb6ab4b39ea1b3c554fad5261f743d087698a9"
+  ],
+  "faultInjection": {
+    "unsupportedShare422": "PASS; injected error, not actual provider capture",
+    "clipboardDeniedFallback": "PASS; injected permission error",
+    "noPartialSave": true,
+    "retainedSourceUrl": true
+  },
+  "manualAnalysis": {
+    "sourcePrompt": true,
+    "copyConsent": true,
+    "clipboardFallback": true,
+    "manualResponseSaveReload": true,
+    "liveAIRequest": false
+  },
+  "errors": [],
+  "failures": [],
+  "physicalAndroid": "NOT EXERCISED",
+  "hostedAuthenticated": "NOT EXERCISED"
+}

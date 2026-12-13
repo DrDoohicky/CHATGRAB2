@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { X, Upload, FileText, Image as ImageIcon, File, Link2, Pencil, ExternalLink } from 'lucide-react';
 import { ConversationThread, SupportAsset } from '../types';
 
-import { listAssets, saveAsset } from '../lib/assets';
+import { listAssets, saveAsset, downloadOriginal } from '../lib/assets';
 
 function formatBytes(n: number) {
   if (n < 1024) return `${n} B`;
@@ -76,9 +76,8 @@ export const SupportMaterialModal: React.FC<Props> = ({ inline=false, isOpen, on
 
   const openAsset = async (asset: SupportAsset & { blob?: Blob }) => {
     if (!asset.blob) return;
-    const url = URL.createObjectURL(asset.blob);
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setTimeout(() => URL.revokeObjectURL(url), 120000);
+    downloadOriginal(asset);
+
   };
 
   const rename = (asset:SupportAsset & {blob?:Blob}) => setRenaming({asset,name:asset.name});
@@ -94,7 +93,7 @@ export const SupportMaterialModal: React.FC<Props> = ({ inline=false, isOpen, on
         {!inline && <button aria-label="Close" onClick={onClose} className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 grid place-items-center"><X className="w-4 h-4" /></button>}
         <div className="text-[11px] font-bold tracking-widest text-blue-700 uppercase">SUPPORT MATERIAL</div>
         <h2 className="text-2xl font-extrabold text-slate-900 mt-1">Add the files that belong around the conversation.</h2>
-        <p className="text-sm text-slate-600 mt-2 max-w-3xl">PDFs, screenshots, generated images, JSON, documents, audio/video, exports, and external evidence can be preserved without pretending they were part of the transcript.</p>
+        <p className="text-sm text-slate-600 mt-2 max-w-3xl">Keep supporting documents, screenshots, images, audio and video alongside a chat. They remain separate files, so you can tell what was in the conversation and what you added afterward.</p>
 
         <label onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();setFiles(Array.from(e.dataTransfer.files));}} className="mt-5 min-h-36 border-2 border-dashed border-blue-200 bg-blue-50/50 rounded-2xl flex flex-col items-center justify-center gap-2 p-5 text-center cursor-pointer hover:bg-blue-50">
           <Upload className="w-7 h-7 text-blue-600" />
@@ -123,7 +122,7 @@ export const SupportMaterialModal: React.FC<Props> = ({ inline=false, isOpen, on
 
         {renaming&&<form onSubmit={saveRename} className="mt-4 p-4 border rounded-xl"><label className="block font-semibold">File name<input autoFocus aria-label="File name" value={renaming.name} onChange={e=>setRenaming({...renaming,name:e.target.value})} className="block mt-2 border rounded-lg p-2 w-full"/></label><button type="submit" className="px-3 py-2 mt-2 text-blue-700 font-bold">Save file name</button><button type="button" onClick={()=>setRenaming(null)} className="px-3 py-2">Cancel rename</button></form>}
         <div className="mt-7 pt-5 border-t border-slate-200"><div className="flex items-center gap-2"><Link2 className="w-4 h-4 text-blue-600" /><h3 className="font-bold">Support Library</h3></div>
-          <div className="mt-3 space-y-2">{assets.length ? assets.map(a => <div key={a.id} className="grid grid-cols-[auto_1fr_auto] gap-3 items-center p-3 border border-slate-200 rounded-xl">{iconFor(a.type)}<div className="min-w-0"><b className="text-sm block truncate">{a.name}</b><span className="text-xs text-slate-500 block truncate">{formatBytes(a.size)} · {a.linkedThreadTitle ? `Linked to ${a.linkedThreadTitle}` : 'Unlinked'}{a.notes ? ` · ${a.notes}` : ''}</span></div><div className="flex gap-1"><button onClick={() => openAsset(a)} className="p-2 rounded-lg hover:bg-slate-100" title="Open"><ExternalLink className="w-4 h-4" /></button><button onClick={() => rename(a)} className="p-2 rounded-lg hover:bg-slate-100" title="Rename"><Pencil className="w-4 h-4" /></button></div></div>) : <div className="text-sm text-slate-400 py-6 text-center">No support material saved yet.</div>}</div>
+          <div className="mt-3 space-y-2">{assets.length ? assets.map(a => <div key={a.id} className="grid grid-cols-[auto_1fr_auto] gap-3 items-center p-3 border border-slate-200 rounded-xl">{iconFor(a.type)}<div className="min-w-0"><b className="text-sm block truncate">{a.name}</b><span className="text-xs text-slate-500 block truncate">{formatBytes(a.size)} · {a.linkedThreadTitle ? `Linked to ${a.linkedThreadTitle}` : 'Unlinked'}{a.notes ? ` · ${a.notes}` : ''}</span></div><div className="flex gap-1"><button onClick={() => openAsset(a)} className="p-2 rounded-lg hover:bg-slate-100" title="Download original"><ExternalLink className="w-4 h-4" /></button><button onClick={() => rename(a)} className="p-2 rounded-lg hover:bg-slate-100" title="Rename"><Pencil className="w-4 h-4" /></button></div></div>) : <div className="text-sm text-slate-400 py-6 text-center">No support material saved yet.</div>}</div>
         </div>
       </div>
     </div>

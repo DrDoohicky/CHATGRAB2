@@ -1,13 +1,21 @@
+import environmentHealth from './api/environment-health.js';
+import mcp from './api/mcp.js';
 import {chatgptConnection as connection} from './lib/chatgpt-connection.js';
 import express from 'express';
+import {createFoundingRouter,foundingWebhook} from './lib/founding-checkout.js';
 import path from 'node:path';
 import fetchShare from './api/fetch-share.js';
 import corpusQuery from './api/corpus/query.js';
 const app=express();
+app.post('/api/founding/webhook',express.raw({type:'application/json',limit:'256kb'}),foundingWebhook);
 app.use(express.json({limit:'15mb'}));
+app.use('/api/founding',createFoundingRouter());
 if(process.env.BRIDGE_ENABLED==='true'&&!process.env.VERCEL){
  const {createBridgeRouter}=await import('./lib/bridge/router.js');app.use('/api/bridge',createBridgeRouter({enabled:true}).router);
 }else app.get('/api/bridge/status',(_req,res)=>res.json({available:false,mode:'portable-only',workerRuntime:false}));
+app.get('/api/environment-health',environmentHealth);
+app.all('/mcp',mcp);
+app.all('/api/mcp',mcp);
 app.post('/api/fetch-share',fetchShare);
 app.post('/api/corpus/query',corpusQuery);
 app.get('/api/chatgpt/status',(_req,res)=>{res.setHeader('Cache-Control','no-store');res.json(connection);});
@@ -33,7 +41,7 @@ async function startServer(){
  if(process.env.NODE_ENV!=='production'){
   app.use(express.static(path.resolve(process.cwd(),'public')));
   const {createServer}=await import('vite');const vite=await createServer({server:{middlewareMode:true,hmr:process.env.DISABLE_HMR!=='true'},appType:'spa'});app.use(vite.middlewares);
- }else{app.use(express.static(path.resolve(process.cwd(),'dist')));app.get('*',(_req,res)=>res.sendFile(path.resolve(process.cwd(),'dist','index.html')));}
+ }else{app.use(express.static(path.resolve(process.cwd(),'dist')));app.get('/workspace',(_req,res)=>res.sendFile(path.resolve(process.cwd(),'dist','workspace.html')));app.get('*',(_req,res)=>res.sendFile(path.resolve(process.cwd(),'dist','index.html')));}
  const port=Number(process.env.PORT||3000);app.listen(port,process.env.BRIDGE_ENABLED==='true'?'127.0.0.1':'0.0.0.0',()=>console.log('ChatGrab listening on '+port));
 }
 if(!process.env.VERCEL)void startServer();

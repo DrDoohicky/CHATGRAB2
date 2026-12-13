@@ -1,0 +1,8 @@
+{
+  "status": 422,
+  "code": "SHARE_PARSE_UNSUPPORTED",
+  "success": false,
+  "availableMessages": 0,
+  "sourceUrlPublished": false,
+  "sourceBodyPublished": false
+}

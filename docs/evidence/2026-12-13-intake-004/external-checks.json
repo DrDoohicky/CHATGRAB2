@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "url": "https://aichatlab.app/",
+      "http": "200",
+      "result": "PUBLIC_HTTP_OK"
+    },
+    {
+      "url": "https://chatgpt.com/",
+      "http": "200",
+      "result": "PUBLIC_HTTP_OK"
+    },
+    {
+      "url": "https://gemini.google.com/app",
+      "http": "200",
+      "result": "PUBLIC_HTTP_OK"
+    },
+    {
+      "url": "https://privacy.openai.com/",
+      "http": "200",
+      "result": "PUBLIC_HTTP_OK"
+    },
+    {
+      "url": "https://aichatlab.app/history/",
+      "http": "200",
+      "result": "PUBLIC_HTTP_OK"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-8vsnpv5l2-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-926et3grh-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-q6ylhrant-inetatlanta.vercel.app/",
+      "http": "410",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-ifhkkqq6v-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-jiup4k676-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-4bxmz6y7m-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-6wdrybahf-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-2p9bcmsof-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-ixxj5lq35-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-c12n2q9u9-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-mjkqq87de-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-or7d3kycu-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-a7q6t5wij-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-8rgf5w8u2-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-n75wl0n7v-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-bsngdl0i1-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-mncipiltn-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-4r092jqzz-inetatlanta.vercel.app/",
+      "http": "302",
+      "result": "REDIRECT_OR_SIGN_IN"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-qvo43aaxw-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    },
+    {
+      "url": "https://chatgrab-analysis-archiver-bzxnqsaf2-inetatlanta.vercel.app/",
+      "http": "404",
+      "result": "REQUIRES_REVIEW"
+    }
+  ],
+  "githubSourceLinks": "Authenticated private repository references; not public browser verification",
+  "liveSharedSource": "Not requested in this audit"
+}

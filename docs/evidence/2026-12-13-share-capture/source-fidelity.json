@@ -1,0 +1,16 @@
+{
+  "actualSourceComparison": "PASS",
+  "codex": {
+    "turns": 11,
+    "totalItems": 54,
+    "userMessages": 12,
+    "assistantMessages": 32,
+    "originalSnapshotBytes": 165782,
+    "originalSnapshotExact": true
+  },
+  "regular": {
+    "messages": 4,
+    "providedIDsRolesAndTextExact": true
+  },
+  "privateSourcesOmitted": true
+}

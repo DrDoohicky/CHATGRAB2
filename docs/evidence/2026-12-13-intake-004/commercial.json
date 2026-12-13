@@ -1,0 +1,55 @@
+{
+  "origin": "http://127.0.0.1:3100",
+  "checks": [
+    {
+      "name": "Genuine authorized copied text import and reload",
+      "status": "PASS",
+      "scope": "One verbatim non-sensitive instruction from current conversation; not a full ChatGPT account export or successful Share capture"
+    },
+    {
+      "name": "Source-content search",
+      "status": "PASS",
+      "scope": "Actual imported message found, nonmatch excluded"
+    },
+    {
+      "name": "Actual complete backup download",
+      "status": "PASS",
+      "scope": "Independent disk read confirms original message and v2 bundle"
+    },
+    {
+      "name": "Separate browser profile",
+      "status": "PASS",
+      "scope": "No library shared with a clean browser context; not tenant/account isolation"
+    },
+    {
+      "name": "Fresh browser restoration",
+      "status": "PASS",
+      "scope": "Actual downloaded backup restored with review consent"
+    },
+    {
+      "name": "Confirmed conversation deletion",
+      "status": "PASS",
+      "scope": "UI deletion survives reload; independent restored context is unchanged"
+    },
+    {
+      "name": "Browser-engine site-data erasure",
+      "status": "PASS",
+      "scope": "LocalStorage and IndexedDB cleared only in disposable context; not an OS-settings UI test"
+    },
+    {
+      "name": "Responsive page coverage",
+      "status": "PASS",
+      "scope": "Workspace, offer, test checkout, privacy and terms at six widths; native phone file permissions untested"
+    },
+    {
+      "name": "Onboarding workspace link",
+      "status": "PASS",
+      "scope": "Offer opens working workspace rather than holding page; public purchase stays disabled"
+    }
+  ],
+  "errors": [],
+  "cloudAccountIsolation": "NOT_AVAILABLE_NOT_OFFERED",
+  "nativeAccountExport": "NOT_PROVIDED",
+  "remoteShareCapture": "NOT_VERIFIED",
+  "productionChanged": false
+}

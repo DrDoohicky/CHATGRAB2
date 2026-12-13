@@ -1,9 +1,11 @@
+export type PacketAnnotation = {category: 'decision' | 'constraint' | 'correction' | 'background'; rationale: string};
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant' | 'system';
   content: string;
   timestamp?: string;
   model?: string;
+  packetAnnotation?: PacketAnnotation;
   sourceThreadId?: string;
   sourceMessageId?: string;
 }
@@ -44,13 +46,15 @@ export interface ConversationThread {
   sourceUrl?: string;
   capturedAt: string;
   originalCreatedAt?: string;
+  captureLimitations?: string[];
+  sharedSnapshot?: {kind: 'codex-public-thread'; json:string; sha256:string};
   model: string;
   messages: ChatMessage[];
   insights?: ThreadInsights;
   isFavorite?: boolean;
   renamedAt?: string;
   supportAssetIds?: string[];
-  reintegrationMeta?: {purpose: string; conflictReview: string; destinationId?: string; status: 'active' | 'withdrawn'; sources: {threadId: string; messageId: string}[]};
+  reintegrationMeta?: {supersedesId?:string;purpose: string; conflictReview: string; destinationId?: string; status: 'active' | 'withdrawn'; sources: {threadId: string; messageId: string}[]};
   mergeMeta?: {
     kind: 'derived_context_merge';
     preservesSources: true;
