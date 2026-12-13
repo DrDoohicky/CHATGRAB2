@@ -22,6 +22,8 @@ checkout.addEventListener('click', async () => {
   checkout.disabled = true;
   status.textContent = 'Opening Stripe test checkout…';
   try {
+    const prepared=await read(await fetch('/api/founding/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acceptTest:confirm.checked})}));
+    if(prepared.ready!==true||prepared.mode!=='test')throw Error('Test checkout was not prepared safely.');
     const data = await read(await fetch('/api/founding/checkout', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({acceptTest: confirm.checked})}));
     const url = new URL(data.url);
     if (url.origin !== 'https://checkout.stripe.com' || data.mode !== 'test') throw new Error('Unexpected checkout destination.');

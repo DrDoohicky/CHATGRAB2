@@ -16,9 +16,26 @@ fs.mkdirSync(output,{recursive:true});
   await page.goto(base+'/founding/test/');
   await page.getByText('Stripe test checkout is available.',{exact:false}).waitFor();
   for(const width of [1440,390]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:output+'/staging-'+width+'.png',fullPage:true});}
+  let lostSessionPath;
+  if(process.env.PROVIDER_CASE==='lost-response'){
+    await page.route('**/api/founding/checkout',async route=>{
+      if(lostSessionPath)return route.continue();
+      const response=await route.fetch();const body=await response.json();
+      assert(response.ok());lostSessionPath=new URL(body.url).pathname;await route.abort('failed');
+    });
+  }
   await page.locator('#confirm').check();await page.locator('#checkout').click();
+  if(process.env.PROVIDER_CASE==='lost-response'){
+    await page.locator('#checkout:not([disabled])').waitFor();assert(lostSessionPath);
+    await page.locator('#checkout').click();
+  }
   await page.waitForURL('https://checkout.stripe.com/**',{timeout:45000});
   assert(await page.getByText('Sandbox',{exact:true}).count());
+  if(process.env.PROVIDER_CASE==='lost-response'){
+    assert.equal(new URL(page.url()).pathname,lostSessionPath);
+    const data={lostCheckoutResponseRecovery:'PASS',sameProviderSession:'PASS',realMoney:false,membershipActivated:false};
+    fs.writeFileSync(output+'/results.json',JSON.stringify(data,null,2));console.log(data);return;
+  }
   if(process.env.PROVIDER_CASE==='cancel'){
     const sessionPath=new URL(page.url()).pathname;await page.getByText('Back',{exact:true}).click();
     await page.waitForURL(url=>url.origin===origin,{timeout:20000});await page.getByText('Test checkout canceled. No membership was activated. You can retry.',{exact:true}).waitFor();

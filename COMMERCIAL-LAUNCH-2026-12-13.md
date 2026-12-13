@@ -28,6 +28,7 @@ The current candidate supports a narrow browser-local offer: reviewed text/file 
 | Responsive pages | PASS | Workspace, offer, test checkout, privacy and terms at1440/1280/768/390/360/320; desktop Chromium/Linux, not native iOS/Android permissions |
 | Stripe-hosted test purchase | PASS | Real sandbox-hosted checkout, exact $19 USD, server receipt and repeated verification; local application callback |
 | Cross-browser receipt/benefit access | PASS | Another browser has no owned cookie and is denied; redirect alone is not payment proof |
+| Lost checkout response | PASS | Actual provider session created, browser response deliberately dropped, retry returned the identical session without payment |
 | Provider cancel/retry | PASS | Actual provider Back action, app cancellation state and same-session idempotent retry |
 | Provider decline then success | PASS | Published Stripe decline card, displayed decline, corrected test card and successful server verification. First earlier run timed out; latest run passed, so no universal reliability claim |
 | Test entitlement and gated benefit | PASS | Server reads Stripe test session, intent and charge; only active exact-price owned test payment obtains test-only text download |
@@ -47,7 +48,7 @@ The current candidate supports a narrow browser-local offer: reviewed text/file 
 - Offer and policy workspace links now open `/workspace` instead of the public holding screen.
 - Privacy text explains separate review/file retention, site-data deletion, staging provider transfers and the test-only entitlement boundary.
 - Cloud accounts stay disabled by default pending explicit tenant/asset verification; current candidate does not sell account isolation or cloud sync.
-- Test checkout cookie is set before provider session creation so a lost/error response can retain the retry identity.
+- A separate preparation request stores the browser retry cookie before provider session creation. Checkout fails closed without that cookie; normal UI retries retain the provider idempotency key even if the later checkout response is lost.
 - Server-derived test access checks actual Stripe paid/refund records on each gated request and fails closed. Test-only download never grants a real membership.
 - Optional local fulfillment audit uses immutable files, source checks, browser hashes and test-only events. Storage failure produces a retryable503 rather than a false receipt.
 - Current Stripe iframe selectors replace the obsolete November top-level form selectors. No CAPTCHA or authentication bypass was attempted.

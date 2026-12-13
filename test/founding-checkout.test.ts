@@ -31,6 +31,8 @@ test('live keys fail closed; signed test webhook replays have no entitlement sid
     process.env.STRIPE_SECRET_KEY='sk_test_synthetic_noncredential';
     assert.equal((await fetch(origin+'/api/founding/checkout',{method:'POST',headers:{Origin:'https://attacker.invalid','Content-Type':'application/json'},body:'{"acceptTest":true}'})).status,403);
     assert.equal((await fetch(origin+'/api/founding/checkout',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'})).status,400);
+    assert.equal((await fetch(origin+'/api/founding/checkout',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{"acceptTest":true}'})).status,409);
+    const prepared=await fetch(origin+'/api/founding/prepare',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{"acceptTest":true}'});assert.equal(prepared.status,200);assert((prepared.headers.get('set-cookie')||'').includes('HttpOnly'));assert.equal((await prepared.json()).ready,true);
     assert.equal((await fetch(origin+'/api/founding/receipt?session_id=cs_test_forged')).status,400);
     process.env.STRIPE_WEBHOOK_SECRET='whsec_synthetic_noncredential';
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);

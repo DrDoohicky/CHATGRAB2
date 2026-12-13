@@ -27,6 +27,15 @@ export function createFoundingRouter() {
   };
   router.use((_req, res, next) => {res.setHeader('Cache-Control', 'no-store'); next();});
   router.get('/status', (_req, res) => res.json({available: !!configuration(), mode: 'test', amount: 1900, currency: 'usd', livePayments: false, testEntitlementsAvailable:!!localTestLedger()}));
+  router.post('/prepare',(req,res)=>{
+    const config=configuration();if(!config)return res.status(503).json({error:'Test checkout is unavailable.'});
+    if(req.headers.origin!==config.origin)return res.status(403).json({error:'Open the staging page.'});
+    if(req.body?.acceptTest!==true)return res.status(400).json({error:'Confirm this is a test checkout.'});
+    const prior=(req.headers.cookie||'').split(';').map(c=>c.trim()).find(c=>c.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);
+    const attempt=prior&&/^[a-f0-9-]{36}$/.test(prior)?prior:randomUUID();
+    res.cookie(COOKIE,attempt,{httpOnly:true,secure:config.origin.startsWith('https:'),sameSite:'lax',path:'/api/founding',maxAge:86400000});
+    return res.json({ready:true,mode:'test',membershipActivated:false});
+  });
   router.post('/checkout', async (req, res) => {
     const config = configuration();
     if (!config) return res.status(503).json({error: 'Stripe test checkout is not configured. Live payments are unavailable.'});
@@ -34,7 +43,8 @@ export function createFoundingRouter() {
     if (req.body?.acceptTest !== true) return res.status(400).json({error: 'Confirm this is a test checkout.'});
     const cookieHeader = req.headers.cookie || '';
     const previous = cookieHeader.split(';').map(c => c.trim()).find(c => c.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
-    const attempt = previous && /^[a-f0-9-]{36}$/.test(previous) ? previous : randomUUID();
+    if(!previous||! /^[a-f0-9-]{36}$/.test(previous))return res.status(409).json({error:'Prepare this test checkout before retrying.'});
+    const attempt=previous;
     res.cookie(COOKIE, attempt, {httpOnly:true,secure:config.origin.startsWith('https:'),sameSite:'lax',path:'/api/founding',maxAge:86400000});
     try {
       const session = await config.stripe.checkout.sessions.create({
