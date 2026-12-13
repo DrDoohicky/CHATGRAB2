@@ -40,6 +40,7 @@ export function parseConversationFile(text:string,name:string,existing:Conversat
  const ids=new Set(existing.map(t=>t.id));const remapped=new Map<string,string>();
  const imported=candidates.map((item:any)=>{
   for(const field of ['capturedAt','originalCreatedAt'])if(item[field]!==undefined&&(typeof item[field]!=='string'||!Number.isFinite(Date.parse(item[field]))))throw Error('Conversation dates must be valid ISO date strings.');
+  if(item.sharedSnapshot!==undefined&&(item.sharedSnapshot?.kind!=='codex-public-thread'||typeof item.sharedSnapshot.json!=='string'||new Blob([item.sharedSnapshot.json]).size>8*1024*1024||typeof item.sharedSnapshot.sha256!=='string'||! /^[a-f0-9]{64}$/.test(item.sharedSnapshot.sha256)))throw Error('The attached public snapshot is malformed or too large. Nothing has been imported.');
   if(!Array.isArray(item.messages)||!item.messages.length)throw new Error('Every imported conversation needs a nonempty messages array.');
   const messageIds=new Set<string>();
   const messages:ChatMessage[]=item.messages.map((m:any,i:number)=>{
@@ -48,7 +49,7 @@ export function parseConversationFile(text:string,name:string,existing:Conversat
    const id=String(m.id??'message-'+i);if(!id||messageIds.has(id))throw Error('Message IDs must be nonempty and unique within each conversation. Nothing has been imported.');messageIds.add(id);
    return {...m,id,role:m.role,content:m.content};
   });
-  const duplicate=existing.find(t=>t.id===item.id&&JSON.stringify(t.messages)===JSON.stringify(messages)&&t.title===item.title);
+  const duplicate=existing.find(t=>t.id===item.id&&JSON.stringify(t.messages)===JSON.stringify(messages)&&t.title===item.title&&t.sharedSnapshot?.sha256===item.sharedSnapshot?.sha256);
   if(duplicate){idMap?.set(item.id,duplicate.id);return null;}
   const oldId=typeof item.id==='string'?item.id:'';
   const id=oldId&&!ids.has(oldId)?oldId:crypto.randomUUID();ids.add(id);if(oldId){remapped.set(oldId,id);idMap?.set(oldId,id);}

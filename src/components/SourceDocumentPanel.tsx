@@ -3,6 +3,7 @@ import {sourceCapsule} from '../lib/source-capsule';
 import type {ConversationThread} from '../types';
 import {DownloadFile} from './DownloadFile';
 export function SourceDocumentPanel({thread}:{thread:ConversationThread}){
+ if(thread.sharedSnapshot?.kind==='codex-public-thread')return <section className="cg-source-document cg-destination-panel" aria-label="Original shared snapshot"><h2>Original public shared-thread snapshot</h2><p>{thread.messages.length} user and assistant messages captured for review. Additional public activity, such as file-change records and published reasoning summaries, remains in the original JSON. It is not presented as extra conversation messages. This does not include hidden reasoning, private account data or downloaded files.</p><p>Source positions supply local message IDs; no original provider IDs or dates were supplied.</p><details><summary>Inspect source fingerprint</summary><code style={{overflowWrap:'anywhere'}}>{thread.sharedSnapshot.sha256}</code></details><DownloadFile text={thread.sharedSnapshot.json} filename="chatgrab-public-shared-snapshot.json" type="application/json">Download original shared snapshot JSON</DownloadFile></section>;
  const detected=sourceCapsule(thread);
  if(!detected&&(thread.model!=='Structured JSON source — roles unknown'||thread.messages.length!==1))return null;
  const raw=thread.messages[0].content;let source:any;try{source=JSON.parse(raw.replace(/^\uFEFF/,''));}catch{return null;}

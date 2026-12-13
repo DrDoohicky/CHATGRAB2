@@ -1,3 +1,4 @@
+import {parseCodexPublicSnapshot,PublicSnapshotError} from '../lib/codex-public-share.js';
 import {classifyPublicShareURL} from '../lib/share-url.js';
 class CaptureFailure extends Error {
   constructor(message:string,public code:string,public status=502){super(message);}
@@ -152,13 +153,25 @@ export default async function handler(req: any, res: any) {
     }
     if(!response)throw new Error('No response from share page.');
     if(!response.ok){const failure=upstreamFailure(response.status);const retry=response.headers.get('retry-after');if(retry&&/^\d+$/.test(retry))res.setHeader('Retry-After',String(Math.min(Number(retry),3600)));return res.status(failure.status).json({success:false,...failure,upstreamStatus:response.status,allowFallbackPaste:true});}
-    const reader=response.body?.getReader();let size=0;const chunks:Uint8Array[]=[];
-    if(reader){while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>8*1024*1024){await reader.cancel();throw new Error('Share page exceeds the 8 MB capture limit. Use a text export instead.');}chunks.push(value);}}
-    const html=Buffer.concat(chunks).toString('utf8');
-    const parsed=parseShare(html);
+    const readBounded=async(response:Response)=>{
+      const reader=response.body?.getReader();let size=0;const chunks:Uint8Array[]=[];
+      if(reader){while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>8*1024*1024){await reader.cancel();throw new Error('Share page exceeds the 8 MB capture limit. Use a text export instead.');}chunks.push(value);}}
+      return Buffer.concat(chunks).toString('utf8');
+    };
+    const html=await readBounded(response);
+    let parsed:any=parseShare(html);
+    // The public Codex viewer loads an unauthenticated, share-ID-scoped snapshot.
+    // Derive only this exact public resource; never forward arbitrary paths, cookies or auth.
+    if(!parsed&&found.kind==='desktop-snapshot'&&target.hostname==='chatgpt.com'&&/^\/s\/cx_[0-9a-f]{32}\/?$/.test(target.pathname)&&/<meta\b[^>]*name=["']codex-shared-thread-viewer["']/i.test(html)){
+      const id=target.pathname.split('/').filter(Boolean).at(-1)!;
+      const snapshot=await fetch('https://chatgpt.com/backend-api/wham/shared_threads/'+encodeURIComponent(id),{headers:{'Accept':'application/json','User-Agent':'ChatGrab/1.0 public-share capture'},signal,redirect:'manual',credentials:'omit'});
+      if(!snapshot.ok){const failure=upstreamFailure(snapshot.status);await snapshot.body?.cancel();return res.status(failure.status).json({success:false,...failure,upstreamStatus:snapshot.status,allowFallbackPaste:true});}
+      parsed=parseCodexPublicSnapshot(await readBounded(snapshot));
+    }
     if(!parsed){const previewOnly=/<meta[^>]+property=["']og:site_name["'][^>]+content=["']ChatGPT["']/i.test(html)&&!/<script/i.test(html);return res.status(422).json({success:false,code:previewOnly?'SHARE_PREVIEW_ONLY':'SHARE_PARSE_UNSUPPORTED',error:previewOnly?'The share service returned only a link preview, not the transcript. Your link has been kept. Open it in your browser, or import copied text.':'The shared page opened, but its transcript could not be extracted. Try pasting the transcript text.',allowFallbackPaste:true});}
     return res.status(200).json({success:true,data:{...parsed,limitations:parsed.limitations||[textOnlyNotice],sourceUrl:cleanUrl,capturedAt:new Date().toISOString()}});
   } catch(err:any) {
+    if(err instanceof PublicSnapshotError)return res.status(422).json({success:false,code:'SHARE_SNAPSHOT_UNSUPPORTED',error:err.message,allowFallbackPaste:true});
     if(err instanceof CaptureFailure)return res.status(err.status).json({success:false,code:err.code,error:err.message,allowFallbackPaste:true});
     const timeout=err?.name==='TimeoutError'||err?.name==='AbortError';
     const boundary=typeof err?.message==='string'&&(/outside the supported|redirected too many|8 MB/.test(err.message));

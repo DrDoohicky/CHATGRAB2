@@ -1,5 +1,7 @@
 # ChatGrab intake and navigation verification — December 13, 2026
 
+Follow-up: `SHARE-CAPTURE-REPAIR-2026-12-13.md` supersedes the earlier unsupported-share result for the two real sources it exercises. Prior test results below remain historical evidence; paid release gates are unchanged.
+
 Assignment: NEXUS-CHATGRAB-INTUITIVE-INTAKE-004 and its visual supplement. Existing PR7 and approved ChatGrab artwork retained. Private preview only; production, payments and analytics unchanged.
 
 ## Implemented

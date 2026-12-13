@@ -1,5 +1,7 @@
 # ChatGrab commercial release candidate — December 13, 2026
 
+Follow-up: `SHARE-CAPTURE-REPAIR-2026-12-13.md` supersedes the earlier unsupported-share result for the two real sources it exercises. Prior test results below remain historical evidence; paid release gates are unchanged.
+
 ## Decision
 
 **HOLD paid launch. Ready for private staging review.** No live charge, production promotion, paid plan, new account, or customer membership was activated. Final production approval has not been requested or inferred.

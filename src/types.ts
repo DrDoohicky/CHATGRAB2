@@ -47,6 +47,7 @@ export interface ConversationThread {
   capturedAt: string;
   originalCreatedAt?: string;
   captureLimitations?: string[];
+  sharedSnapshot?: {kind: 'codex-public-thread'; json:string; sha256:string};
   model: string;
   messages: ChatMessage[];
   insights?: ThreadInsights;

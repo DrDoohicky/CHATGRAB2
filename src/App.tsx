@@ -1,3 +1,4 @@
+import {classifyPublicShareURL} from '../lib/share-url';
 import {EnvironmentSwitcher} from './components/EnvironmentSwitcher';
 import {IntuitiveIntake} from './components/IntuitiveIntake';
 import {SourceDocumentPanel} from './components/SourceDocumentPanel';
@@ -311,7 +312,7 @@ export default function App() {
   };
   // The landing-page capture bar is a complete capture workflow; it never opens a modal.
   const extractPublicShareUrl = (text: string): string | null =>
-    text.match(/https?:\/\/(?:chatgpt\.com|chat\.openai\.com)\/share\/[a-zA-Z0-9_-]+/i)?.[0] || null;
+    classifyPublicShareURL(text)?.url || null;
   const handleQuickPaste = async () => {
     setQuickCaptureError(null);
     try {
@@ -352,7 +353,7 @@ export default function App() {
     setQuickCaptureError(null);
     const shareUrl = extractPublicShareUrl(quickUrl);
     if (!shareUrl) {
-      setQuickCaptureError('Please use a public ChatGPT share link containing /share/. The /s/t_ links are not public conversation shares.');
+      setQuickCaptureError('Use the full HTTPS Share link: /share/… for ChatGPT or /s/cx_… for a shared Codex thread. Private /s/t_ links are not supported.');
       return;
     }
     setQuickUrl(shareUrl);
