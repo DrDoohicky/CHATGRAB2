@@ -53,5 +53,23 @@
       "source": "/workspace",
       "destination": "/workspace.html"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/app",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/app/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lab",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lab/",
+      "destination": "/index.html"
+    }
   ]
 }

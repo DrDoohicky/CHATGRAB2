@@ -13,7 +13,8 @@
     "test": "node --import tsx --test test/*.test.ts",
     "test:e2e": "node scripts/launch-e2e.cjs",
     "test:replay": "node scripts/replay-acceptance.cjs",
-    "test:acceptance": "node scripts/run-independent-acceptance.mjs"
+    "test:acceptance": "node scripts/run-independent-acceptance.mjs",
+    "verify:continuity": "node --import tsx scripts/verify-chatgrab.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^2.0.4",
